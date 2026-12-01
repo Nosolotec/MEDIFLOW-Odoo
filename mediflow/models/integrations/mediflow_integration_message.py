@@ -8,7 +8,7 @@ class MediflowIntegrationMessage(models.Model):
     emitted so downstream processors can pick them up asynchronously."""
 
     _name = "mediflow.integration.message"
-    _description = "MEDIFLOW Inbound Message"
+    _description = "MedCentrix Inbound Message"
     _inherit = ["mediflow.company.scope.mixin", "mediflow.event.mixin"]
     _order = "create_date desc, id desc"
 

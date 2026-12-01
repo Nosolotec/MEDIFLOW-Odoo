@@ -11,7 +11,7 @@ class AccountMove(models.Model):
                                             index=True)
     mediflow_charge_item_ids = fields.One2many(
         "mediflow.charge.item", "invoice_id", string="Charge Items")
-    is_mediflow_invoice = fields.Boolean(string="MEDIFLOW Invoice", default=False)
+    is_mediflow_invoice = fields.Boolean(string="MedCentrix Invoice", default=False)
     mediflow_patient_responsibility = fields.Monetary(
         string="Patient Responsibility", default=0.0,
         help="Patient out-of-pocket amount after insurance adjudication.")

@@ -15,7 +15,7 @@ class MediflowEvent(models.Model):
     delivery cron. Supports retry with capped attempts and manual replay."""
 
     _name = "mediflow.event"
-    _description = "MEDIFLOW Domain Event"
+    _description = "MedCentrix Domain Event"
     _order = "id desc"
 
     name = fields.Char(string="Event", required=True, index=True)

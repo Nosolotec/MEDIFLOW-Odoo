@@ -9,7 +9,7 @@ class MediflowAiAssistant(models.TransientModel):
     """
 
     _name = "mediflow.ai.assistant"
-    _description = "MEDIFLOW AI Assistant"
+    _description = "MedCentrix AI Assistant"
 
     patient_id = fields.Many2one("mediflow.patient", string="Patient", required=True)
     mode = fields.Selection([

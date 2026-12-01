@@ -24,7 +24,7 @@ class MediflowChargeMaster(models.Model):
         "res.currency", string="Currency",
         default=lambda self: self.env.company.currency_id,
         help="Pricing currency. Defaults to the clinic's company currency so "
-        "MEDIFLOW is fully multi-currency.")
+        "MedCentrix is fully multi-currency.")
     price = fields.Monetary(string="Unit Price", required=True,
                             currency_field="currency_id")
     product_id = fields.Many2one(

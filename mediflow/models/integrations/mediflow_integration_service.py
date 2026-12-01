@@ -13,7 +13,7 @@ class MediflowIntegrationService(models.AbstractModel):
     returns a result dict. Failures are logged, never raised into the UI."""
 
     _name = "mediflow.integration.service"
-    _description = "MEDIFLOW Integration Service"
+    _description = "MedCentrix Integration Service"
 
     # ----- helpers -----
     @api.model
@@ -146,6 +146,6 @@ class MediflowIntegrationService(models.AbstractModel):
         slug = "".join(c for c in (label or "visit") if c.isalnum()) or "visit"
         integration = self.env["mediflow.integration"]._get_active("telehealth")
         base = (integration.base_url if integration else None) or "https://meet.jit.si"
-        url = "%s/MEDIFLOW-%s-%s" % (base.rstrip("/"), slug[:24], token)
+        url = "%s/MedCentrix-%s-%s" % (base.rstrip("/"), slug[:24], token)
         self._log(integration, "outbound", "telehealth", label, "ok", response=url)
         return {"ok": True, "url": url}

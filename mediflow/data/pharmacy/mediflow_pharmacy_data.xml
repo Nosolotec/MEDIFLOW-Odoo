@@ -2,7 +2,7 @@
 <odoo noupdate="1">
 
     <record id="seq_mediflow_prescription" model="ir.sequence">
-        <field name="name">MEDIFLOW Prescription</field>
+        <field name="name">MedCentrix Prescription</field>
         <field name="code">mediflow.prescription</field>
         <field name="prefix">RX/%(year)s/</field>
         <field name="padding">6</field>
@@ -10,7 +10,7 @@
     </record>
 
     <record id="seq_mediflow_dispense" model="ir.sequence">
-        <field name="name">MEDIFLOW Dispense</field>
+        <field name="name">MedCentrix Dispense</field>
         <field name="code">mediflow.dispense</field>
         <field name="prefix">DSP/%(year)s/</field>
         <field name="padding">6</field>

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 {
-    "name": 'MEDIFLOW by SA Systems — Clinic & Diagnostics ERP',
+    "name": 'MedCentrix — Clinic & Diagnostics ERP',
     "summary": 'All-in-one healthcare ERP: EMR, appointments, lab, pharmacy, billing, insurance claims, patient portal, FHIR API, AI assist, analytics — multi-currency & global-ready.',
     "description": """<section class="oe_container" style="overflow-x:hidden;">
   <div style="max-width:1080px;margin:0 auto;padding:0 14px;box-sizing:border-box;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1A1A1A;">

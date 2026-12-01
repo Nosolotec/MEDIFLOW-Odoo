@@ -2,7 +2,7 @@
 <odoo noupdate="1">
 
     <record id="seq_mediflow_preauth" model="ir.sequence">
-        <field name="name">MEDIFLOW Pre-Authorization</field>
+        <field name="name">MedCentrix Pre-Authorization</field>
         <field name="code">mediflow.preauth</field>
         <field name="prefix">PA/%(year)s/</field>
         <field name="padding">6</field>
@@ -10,7 +10,7 @@
     </record>
 
     <record id="seq_mediflow_claim" model="ir.sequence">
-        <field name="name">MEDIFLOW Claim</field>
+        <field name="name">MedCentrix Claim</field>
         <field name="code">mediflow.claim</field>
         <field name="prefix">CLM/%(year)s/</field>
         <field name="padding">6</field>
@@ -18,7 +18,7 @@
     </record>
 
     <record id="cron_preauth_expire" model="ir.cron">
-        <field name="name">MEDIFLOW: Expire Pre-Authorizations</field>
+        <field name="name">MedCentrix: Expire Pre-Authorizations</field>
         <field name="model_id" ref="model_mediflow_preauth"/>
         <field name="state">code</field>
         <field name="code">model.cron_expire()</field>

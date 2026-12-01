@@ -3,8 +3,8 @@
 
     <!-- ===================== Module category ===================== -->
     <record id="module_category_mediflow" model="ir.module.category">
-        <field name="name">MEDIFLOW</field>
-        <field name="description">Healthcare clinic and diagnostics platform roles</field>
+        <field name="name">MedCentrix</field>
+        <!--<field name="description">Healthcare clinic and diagnostics platform roles</field>-->
         <field name="sequence">10</field>
     </record>
 
@@ -81,7 +81,7 @@
     </record>
 
     <record id="group_mediflow_admin" model="res.groups">
-        <field name="name">MEDIFLOW Administrator</field>
+        <field name="name">MedCentrix Administrator</field>
         <field name="category_id" ref="module_category_mediflow"/>
         <field name="implied_ids" eval="[(4, ref('group_mediflow_clinic_manager')), (4, ref('group_mediflow_lab_verifier')), (4, ref('group_mediflow_pharmacist')), (4, ref('group_mediflow_insurance')), (4, ref('group_mediflow_inventory')), (4, ref('group_mediflow_compliance'))]"/>
         <field name="users" eval="[(4, ref('base.user_admin'))]"/>

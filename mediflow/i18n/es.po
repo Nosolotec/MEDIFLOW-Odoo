@@ -2113,8 +2113,8 @@ msgstr "Fecha de vencimiento"
 #. module: mediflow
 #: model:ir.model.fields,help:mediflow.field_stock_lot__mediflow_expiry_date
 msgid ""
-"Expiry used by MEDIFLOW FEFO selection and expired-lot dispensing guard."
-msgstr "Fecha de vencimiento utilizada por la selección FEFO de MEDIFLOW y la protección contra dispensación de lotes vencidos."
+"Expiry used by MedCentrix FEFO selection and expired-lot dispensing guard."
+msgstr "Fecha de vencimiento utilizada por la selección FEFO de MedCentrix y la protección contra dispensación de lotes vencidos."
 
 #. module: mediflow
 #: model:ir.model.fields.selection,name:mediflow.selection__mediflow_ai_assistant__mode__explain_results
@@ -2397,11 +2397,6 @@ msgstr "Tiene mensaje"
 msgid "Healthcare clinic and diagnostics platform roles"
 msgstr "Roles de la plataforma de clínica y diagnóstico"
 
-#. module: mediflow
-#: model_terms:ir.ui.view,arch_db:mediflow.mediflow_login_brand
-msgid ""
-"Healthcare that flows — clinic, lab &amp; claims in one secure platform."
-msgstr "Una atención médica que fluye: clínica, laboratorio y reclamaciones en una plataforma segura."
 
 #. module: mediflow
 #: model:ir.model.fields,field_description:mediflow.field_mediflow_vital_sign__height
@@ -3177,139 +3172,134 @@ msgstr "MedCentrix"
 
 #. module: mediflow
 #: model:ir.model,name:mediflow.model_mediflow_ai_assistant
-msgid "MEDIFLOW AI Assistant"
-msgstr "Asistente de IA de MEDIFLOW"
+msgid "MedCentrix AI Assistant"
+msgstr "Asistente de IA de MedCentrix"
 
 #. module: mediflow
 #: model:ir.model,name:mediflow.model_mediflow_ai_provider
-msgid "MEDIFLOW AI Provider"
-msgstr "Proveedor de IA de MEDIFLOW"
+msgid "MedCentrix AI Provider"
+msgstr "Proveedor de IA de MedCentrix"
 
 #. module: mediflow
 #: model:ir.model,name:mediflow.model_mediflow_ai_request
-msgid "MEDIFLOW AI Request Log"
-msgstr "Registro de solicitudes de IA de MEDIFLOW"
+msgid "MedCentrix AI Request Log"
+msgstr "Registro de solicitudes de IA de MedCentrix"
 
 #. module: mediflow
 #: model:ir.model,name:mediflow.model_mediflow_ai_service
-msgid "MEDIFLOW AI Service"
-msgstr "Servicio de IA de MEDIFLOW"
+msgid "MedCentrix AI Service"
+msgstr "Servicio de IA de MedCentrix"
 
 #. module: mediflow
 #: model:ir.actions.server,name:mediflow.cron_mf_ai_no_show_ir_actions_server
-msgid "MEDIFLOW AI: refresh no-show risk"
-msgstr "MEDIFLOW IA: actualizar riesgo de inasistencia"
+msgid "MedCentrix AI: refresh no-show risk"
+msgstr "MedCentrix IA: actualizar riesgo de inasistencia"
 
 #. module: mediflow
 #: model:res.groups,name:mediflow.group_mediflow_admin
-msgid "MEDIFLOW Administrator"
-msgstr "Administrador de MEDIFLOW"
+msgid "MedCentrix Administrator"
+msgstr "Administrador de MedCentrix"
 
 #. module: mediflow
 #: model:ir.model,name:mediflow.model_mediflow_audit_log
-msgid "MEDIFLOW Audit Log"
-msgstr "Registro de auditoría de MEDIFLOW"
+msgid "MedCentrix Audit Log"
+msgstr "Registro de auditoría de MedCentrix"
 
 #. module: mediflow
 #: model:ir.model,name:mediflow.model_mediflow_company_scope_mixin
-msgid "MEDIFLOW Company Scope Mixin"
-msgstr "Mixin de alcance de empresa de MEDIFLOW"
+msgid "MedCentrix Company Scope Mixin"
+msgstr "Mixin de alcance de empresa de MedCentrix"
 
 #. module: mediflow
 #: model:ir.model,name:mediflow.model_mediflow_event
-msgid "MEDIFLOW Domain Event"
-msgstr "Evento de dominio de MEDIFLOW"
+msgid "MedCentrix Domain Event"
+msgstr "Evento de dominio de MedCentrix"
 
 #. module: mediflow
 #: model:ir.model,name:mediflow.model_mediflow_event_mixin
-msgid "MEDIFLOW Event Emitter Mixin"
-msgstr "Mixin emisor de eventos de MEDIFLOW"
+msgid "MedCentrix Event Emitter Mixin"
+msgstr "Mixin emisor de eventos de MedCentrix"
 
 #. module: mediflow
 #: model:ir.model,name:mediflow.model_mediflow_integration_message
-msgid "MEDIFLOW Inbound Message"
-msgstr "Mensaje entrante de MEDIFLOW"
+msgid "MedCentrix Inbound Message"
+msgstr "Mensaje entrante de MedCentrix"
 
 #. module: mediflow
 #: model:ir.model,name:mediflow.model_mediflow_integration
-msgid "MEDIFLOW Integration"
-msgstr "Integración de MEDIFLOW"
+msgid "MedCentrix Integration"
+msgstr "Integración de MedCentrix"
 
 #. module: mediflow
 #: model:ir.model,name:mediflow.model_mediflow_integration_log
-msgid "MEDIFLOW Integration Log"
-msgstr "Registro de integración de MEDIFLOW"
+msgid "MedCentrix Integration Log"
+msgstr "Registro de integración de MedCentrix"
 
 #. module: mediflow
 #: model:ir.model,name:mediflow.model_mediflow_integration_service
-msgid "MEDIFLOW Integration Service"
-msgstr "Servicio de integración de MEDIFLOW"
+msgid "MedCentrix Integration Service"
+msgstr "Servicio de integración de MedCentrix"
 
 #. module: mediflow
 #: model:ir.model.fields,field_description:mediflow.field_account_bank_statement_line__is_mediflow_invoice
 #: model:ir.model.fields,field_description:mediflow.field_account_move__is_mediflow_invoice
-msgid "MEDIFLOW Invoice"
-msgstr "Factura de MEDIFLOW"
+msgid "MedCentrix Invoice"
+msgstr "Factura de MedCentrix"
 
 #. module: mediflow
 #: model:ir.model,name:mediflow.model_mediflow_phi_audit_mixin
-msgid "MEDIFLOW PHI Audit Mixin"
-msgstr "Mixin de auditoría de PHI de MEDIFLOW"
+msgid "MedCentrix PHI Audit Mixin"
+msgstr "Mixin de auditoría de PHI de MedCentrix"
 
 #. module: mediflow
 #: model:ir.model.fields,field_description:mediflow.field_res_company__mediflow_region_profile_id
-msgid "MEDIFLOW Region"
-msgstr "Región de MEDIFLOW"
+msgid "MedCentrix Region"
+msgstr "Región de MedCentrix"
 
 #. module: mediflow
 #: model:ir.model,name:mediflow.model_mediflow_region_profile
-msgid "MEDIFLOW Region Profile"
-msgstr "Perfil de región de MEDIFLOW"
+msgid "MedCentrix Region Profile"
+msgstr "Perfil de región de MedCentrix"
 
 #. module: mediflow
 #: model:ir.model,name:mediflow.model_mediflow_state_machine_mixin
-msgid "MEDIFLOW State Machine Mixin"
-msgstr "Mixin de máquina de estados de MEDIFLOW"
+msgid "MedCentrix State Machine Mixin"
+msgstr "Mixin de máquina de estados de MedCentrix"
 
 #. module: mediflow
 #: model:ir.model,name:mediflow.model_mediflow_webhook
-msgid "MEDIFLOW Webhook Subscription"
-msgstr "Suscripción a webhook de MEDIFLOW"
-
-#. module: mediflow
-#: model_terms:ir.ui.view,arch_db:mediflow.mediflow_login_brand
-msgid "MEDIFLOW by SA Systems"
-msgstr "MEDIFLOW de SA Systems"
+msgid "MedCentrix Webhook Subscription"
+msgstr "Suscripción a webhook de MedCentrix"
 
 #. module: mediflow
 #: model:ir.actions.server,name:mediflow.cron_audit_log_rollover_ir_actions_server
-msgid "MEDIFLOW: Audit Log Rollover"
-msgstr "MEDIFLOW: Rotación del registro de auditoría"
+msgid "MedCentrix: Audit Log Rollover"
+msgstr "MedCentrix: Rotación del registro de auditoría"
 
 #. module: mediflow
 #: model:ir.actions.server,name:mediflow.cron_mediflow_event_deliver_ir_actions_server
-msgid "MEDIFLOW: Deliver Domain Events"
-msgstr "MEDIFLOW: Entregar eventos de dominio"
+msgid "MedCentrix: Deliver Domain Events"
+msgstr "MedCentrix: Entregar eventos de dominio"
 
 #. module: mediflow
 #: model:ir.actions.server,name:mediflow.cron_preauth_expire_ir_actions_server
-msgid "MEDIFLOW: Expire Pre-Authorizations"
-msgstr "MEDIFLOW: Vencer preautorizaciones"
+msgid "MedCentrix: Expire Pre-Authorizations"
+msgstr "MedCentrix: Vencer preautorizaciones"
 
 #. module: mediflow
 #: model:ir.actions.server,name:mediflow.cron_flag_near_expiry_ir_actions_server
-msgid "MEDIFLOW: Flag Near-Expiry Lots"
-msgstr "MEDIFLOW: Marcar lotes próximos a vencer"
+msgid "MedCentrix: Flag Near-Expiry Lots"
+msgstr "MedCentrix: Marcar lotes próximos a vencer"
 
 #. module: mediflow
 #: model:ir.actions.server,name:mediflow.cron_generate_slots_ir_actions_server
-msgid "MEDIFLOW: Generate Appointment Slots"
-msgstr "MEDIFLOW: Generar turnos disponibles de citas"
+msgid "MedCentrix: Generate Appointment Slots"
+msgstr "MedCentrix: Generar turnos disponibles de citas"
 
 #. module: mediflow
 #: model:ir.actions.server,name:mediflow.cron_mark_no_show_ir_actions_server
-msgid "MEDIFLOW: Mark No-show Appointments"
-msgstr "MEDIFLOW: Marcar citas con inasistencia"
+msgid "MedCentrix: Mark No-show Appointments"
+msgstr "MedCentrix: Marcar citas con inasistencia"
 
 #. module: mediflow
 #: model:ir.model.fields,field_description:mediflow.field_mediflow_patient__mrn
@@ -4366,9 +4356,9 @@ msgstr "Recetas"
 #. module: mediflow
 #: model:ir.model.fields,help:mediflow.field_mediflow_charge_master__currency_id
 msgid ""
-"Pricing currency. Defaults to the clinic's company currency so MEDIFLOW is "
+"Pricing currency. Defaults to the clinic's company currency so MedCentrix is "
 "fully multi-currency."
-msgstr "Moneda de precios. Por defecto es la moneda de la empresa de la clínica, de modo que MEDIFLOW sea totalmente multimoneda."
+msgstr "Moneda de precios. Por defecto es la moneda de la empresa de la clínica, de modo que MedCentrix sea totalmente multimoneda."
 
 #. module: mediflow
 #: model:ir.model.fields.selection,name:mediflow.selection__mediflow_coverage__priority__primary

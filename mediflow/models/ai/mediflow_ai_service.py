@@ -26,7 +26,7 @@ class MediflowAiService(models.AbstractModel):
     """
 
     _name = "mediflow.ai.service"
-    _description = "MEDIFLOW AI Service"
+    _description = "MedCentrix AI Service"
 
     # ----- public API -----
     @api.model

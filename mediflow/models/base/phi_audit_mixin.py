@@ -11,7 +11,7 @@ class PhiAuditMixin(models.AbstractModel):
     """
 
     _name = "mediflow.phi.audit.mixin"
-    _description = "MEDIFLOW PHI Audit Mixin"
+    _description = "MedCentrix PHI Audit Mixin"
 
     _phi_audit_fields = None  # None -> audit all changed fields
 

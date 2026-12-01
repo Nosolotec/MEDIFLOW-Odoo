@@ -21,7 +21,7 @@ class MediflowWebhook(models.Model):
     so the receiver can verify authenticity."""
 
     _name = "mediflow.webhook"
-    _description = "MEDIFLOW Webhook Subscription"
+    _description = "MedCentrix Webhook Subscription"
     _order = "name"
 
     name = fields.Char(required=True)

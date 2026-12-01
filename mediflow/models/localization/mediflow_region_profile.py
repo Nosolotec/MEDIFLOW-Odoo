@@ -17,7 +17,7 @@ class MediflowRegionProfile(models.Model):
     """
 
     _name = "mediflow.region.profile"
-    _description = "MEDIFLOW Region Profile"
+    _description = "MedCentrix Region Profile"
     _order = "name"
 
     name = fields.Char(required=True)

@@ -6,7 +6,7 @@ class MediflowIntegrationLog(models.Model):
     """Append-only record of every integration call (inbound and outbound)."""
 
     _name = "mediflow.integration.log"
-    _description = "MEDIFLOW Integration Log"
+    _description = "MedCentrix Integration Log"
     _inherit = ["mediflow.company.scope.mixin"]
     _order = "create_date desc, id desc"
 

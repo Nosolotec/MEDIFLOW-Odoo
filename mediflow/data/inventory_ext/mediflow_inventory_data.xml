@@ -2,7 +2,7 @@
 <odoo noupdate="1">
 
     <record id="cron_flag_near_expiry" model="ir.cron">
-        <field name="name">MEDIFLOW: Flag Near-Expiry Lots</field>
+        <field name="name">MedCentrix: Flag Near-Expiry Lots</field>
         <field name="model_id" ref="model_stock_lot"/>
         <field name="state">code</field>
         <field name="code">model.cron_flag_near_expiry(days=90)</field>

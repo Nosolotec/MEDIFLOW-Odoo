@@ -10,7 +10,7 @@ class MediflowIntegration(models.Model):
     admin-restricted fields and never logged."""
 
     _name = "mediflow.integration"
-    _description = "MEDIFLOW Integration"
+    _description = "MedCentrix Integration"
     _inherit = ["mediflow.company.scope.mixin"]
     _order = "integration_type, name"
 

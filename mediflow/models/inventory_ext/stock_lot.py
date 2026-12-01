@@ -6,7 +6,7 @@ class StockLot(models.Model):
     _inherit = "stock.lot"
 
     mediflow_expiry_date = fields.Date(string="Expiry Date", index=True,
-                                       help="Expiry used by MEDIFLOW FEFO selection "
+                                       help="Expiry used by MedCentrix FEFO selection "
                                        "and expired-lot dispensing guard.")
     is_expired = fields.Boolean(string="Expired", compute="_compute_is_expired",
                                 search="_search_is_expired")

@@ -21,7 +21,7 @@ class StateMachineMixin(models.AbstractModel):
     """
 
     _name = "mediflow.state.machine.mixin"
-    _description = "MEDIFLOW State Machine Mixin"
+    _description = "MedCentrix State Machine Mixin"
 
     _sm_field = "state"
     _sm_transitions = {}

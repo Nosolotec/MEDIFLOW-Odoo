@@ -11,7 +11,7 @@ class CompanyScopeMixin(models.AbstractModel):
     the multi-tenant isolation floor across all 100 clinics."""
 
     _name = "mediflow.company.scope.mixin"
-    _description = "MEDIFLOW Company Scope Mixin"
+    _description = "MedCentrix Company Scope Mixin"
 
     company_id = fields.Many2one(
         "res.company", string="Clinic", required=True, index=True,

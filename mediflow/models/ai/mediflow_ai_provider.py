@@ -12,7 +12,7 @@ class MediflowAiProvider(models.Model):
     """
 
     _name = "mediflow.ai.provider"
-    _description = "MEDIFLOW AI Provider"
+    _description = "MedCentrix AI Provider"
     _inherit = ["mediflow.company.scope.mixin"]
     _order = "is_active desc, name"
 

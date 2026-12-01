@@ -17,7 +17,7 @@ class EventMixin(models.AbstractModel):
     """
 
     _name = "mediflow.event.mixin"
-    _description = "MEDIFLOW Event Emitter Mixin"
+    _description = "MedCentrix Event Emitter Mixin"
 
     def _emit_event(self, name, payload=None, version="1"):
         payload = dict(payload or {})

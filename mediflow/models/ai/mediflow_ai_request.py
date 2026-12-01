@@ -11,7 +11,7 @@ class MediflowAiRequest(models.Model):
     """
 
     _name = "mediflow.ai.request"
-    _description = "MEDIFLOW AI Request Log"
+    _description = "MedCentrix AI Request Log"
     _inherit = ["mediflow.company.scope.mixin"]
     _order = "create_date desc, id desc"
 

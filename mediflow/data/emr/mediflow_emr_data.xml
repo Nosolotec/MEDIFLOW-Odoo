@@ -2,7 +2,7 @@
 <odoo noupdate="1">
 
     <record id="seq_mediflow_patient_mrn" model="ir.sequence">
-        <field name="name">MEDIFLOW Patient MRN</field>
+        <field name="name">MedCentrix Patient MRN</field>
         <field name="code">mediflow.patient.mrn</field>
         <field name="prefix">MRN</field>
         <field name="padding">7</field>
@@ -10,7 +10,7 @@
     </record>
 
     <record id="seq_mediflow_encounter" model="ir.sequence">
-        <field name="name">MEDIFLOW Encounter</field>
+        <field name="name">MedCentrix Encounter</field>
         <field name="code">mediflow.encounter</field>
         <field name="prefix">ENC/%(year)s/</field>
         <field name="padding">6</field>

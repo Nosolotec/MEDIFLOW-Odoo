@@ -12,7 +12,7 @@ class MediflowAuditLog(models.Model):
     """
 
     _name = "mediflow.audit.log"
-    _description = "MEDIFLOW Audit Log"
+    _description = "MedCentrix Audit Log"
     _order = "id desc"
     _rec_name = "id"
 

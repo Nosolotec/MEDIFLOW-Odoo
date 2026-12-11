@@ -156,6 +156,7 @@
         'views/emr/mediflow_practitioner_views.xml',
 
         'views/emr/mediflow_icd10_views.xml',
+        'views/emr/mediflow_problem_views.xml',
 
         'views/emr/mediflow_encounter_views.xml',
         'views/emr/mediflow_clinical_views.xml',

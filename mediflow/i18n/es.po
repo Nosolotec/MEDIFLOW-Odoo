@@ -6159,3 +6159,8 @@ msgstr "Códigos CIE-10"
 #: model_terms:ir.ui.view,arch_db:mediflow.view_mediflow_icd10_search
 msgid "Archived"
 msgstr "Archivado"
+
+#. module: mediflow
+#: model:ir.model.fields,field_description:mediflow.field_mediflow_patient__mobile
+msgid "Mobile"
+msgstr "Celular"

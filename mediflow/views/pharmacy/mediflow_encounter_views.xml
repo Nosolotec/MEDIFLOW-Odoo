@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mediflow_encounter_form_pharmacy" model="ir.ui.view">
+        <field name="name">mediflow.encounter.form.pharmacy</field>
+        <field name="model">mediflow.encounter</field>
+        <field name="inherit_id" ref="mediflow.view_mediflow_encounter_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[hasclass('oe_title')]" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_prescriptions" type="object"
+                            class="oe_stat_button" icon="fa-medkit">
+                        <field name="prescription_count" widget="statinfo"
+                               string="Prescriptions"/>
+                    </button>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

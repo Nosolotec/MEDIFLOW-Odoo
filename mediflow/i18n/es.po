@@ -4349,6 +4349,7 @@ msgstr "Requiere receta"
 #. module: mediflow
 #: model:ir.actions.act_window,name:mediflow.action_mediflow_prescription
 #: model:ir.ui.menu,name:mediflow.menu_mediflow_prescriptions
+#: model_terms:ir.ui.view,arch_db:mediflow.view_mediflow_encounter_form_pharmacy
 #: model_terms:ir.ui.view,arch_db:mediflow.view_mediflow_prescription_list
 msgid "Prescriptions"
 msgstr "Recetas"
@@ -6158,3 +6159,8 @@ msgstr "Códigos CIE-10"
 #: model_terms:ir.ui.view,arch_db:mediflow.view_mediflow_icd10_search
 msgid "Archived"
 msgstr "Archivado"
+
+#. module: mediflow
+#: model:ir.model.fields,field_description:mediflow.field_mediflow_patient__mobile
+msgid "Mobile"
+msgstr "Celular"

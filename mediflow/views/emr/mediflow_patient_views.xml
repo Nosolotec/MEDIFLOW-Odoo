@@ -44,8 +44,13 @@
                     </div>
                     <group>
                         <group string="Identity">
-                            <field name="first_name"/>
+                            <field name="partner_id"
+                               readonly="id and state != 'draft'"
+                               options="{'no_create': True}"
+                               domain="[('is_company', '=', False)]"
+                               placeholder="Buscar un contacto existente (opcional)..."/>
                             <field name="last_name"/>
+                            <field name="first_name"/>
                             <field name="id_type"/>
                             <field name="national_id"/>
                             <field name="birthdate"/>
@@ -54,9 +59,9 @@
                             <field name="blood_group"/>
                         </group>
                         <group string="Contact">
-                            <field name="phone"/>
-                            <field name="email"/>
-                            <field name="partner_id"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="mobile" widget="phone"/>
+                            <field name="email" widget="email"/>
                             <field name="portal_user_id"/>
                             <field name="company_id" groups="base.group_multi_company"/>
                         </group>

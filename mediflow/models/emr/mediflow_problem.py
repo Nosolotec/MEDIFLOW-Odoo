@@ -15,7 +15,10 @@ class MediflowProblem(models.Model):
                                  index=True, ondelete="cascade")
     encounter_id = fields.Many2one("mediflow.encounter", string="Medical Appointment",
                                    index=True, ondelete="set null")
+
+    #CORREGIMOS PARA QUE EL CIE10 ORIGINAL DEPENDA DEL ICEI 10 CREADO POR NOSOTROS
     icd_code = fields.Char(string="ICD-10 Code", index=True,
+                           compute="_compute_icd_code", store=True, readonly=False,
                            help="Diagnosis code for FHIR CodeableConcept output.")
     icd10_id = fields.Many2one("mediflow.icd10", string="ICD-10",
                                index=True, ondelete="restrict")
@@ -32,7 +35,9 @@ class MediflowProblem(models.Model):
     abatement_date = fields.Date(string="Resolved On")
     note = fields.Text()
 
-    @api.onchange("icd10_id")
-    def _onchange_icd10_id(self):
-        if self.icd10_id and not self.name:
-            self.name = self.icd10_id.name
+#CORREGIMOS PARA QUE EL CIE10 ORIGINAL DEPENDA DEL ICEI 10 CREADO POR NOSOTROS
+    @api.depends("icd10_id")
+    def _compute_icd_code(self):
+        for rec in self:
+            if rec.icd10_id:
+                rec.icd_code = rec.icd10_id.code

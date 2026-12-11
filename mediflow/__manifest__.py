@@ -156,6 +156,7 @@
         'views/emr/mediflow_practitioner_views.xml',
 
         'views/emr/mediflow_icd10_views.xml',
+        'views/emr/mediflow_problem_views.xml',
 
         'views/emr/mediflow_encounter_views.xml',
         'views/emr/mediflow_clinical_views.xml',
@@ -185,6 +186,7 @@
         'data/pharmacy/mediflow_pharmacy_data.xml',
         'views/pharmacy/mediflow_dispense_views.xml',
         'views/pharmacy/mediflow_prescription_views.xml',
+        'views/pharmacy/mediflow_encounter_views.xml',
         'views/pharmacy/mediflow_pharmacy_menus.xml',
         'security/billing/mediflow_billing_security.xml',
         'security/billing/ir.model.access.csv',

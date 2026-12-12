@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mediflow_practitioner_form_acess" model="ir.ui.view">
+        <field name="name">mediflow.practitioner.form.acess</field>
+        <field name="model">mediflow.practitioner</field>
+        <field name="inherit_id" ref="mediflow.view_mediflow_practitioner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='license_number']" position="after">
+                <field name="acess_registry"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

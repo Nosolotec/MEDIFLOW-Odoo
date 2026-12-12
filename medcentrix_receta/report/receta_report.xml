@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Acción: aparece en Imprimir > Receta médica, dentro de la receta -->
+    <record id="action_report_receta" model="ir.actions.report">
+        <field name="name">Receta médica</field>
+        <field name="model">mediflow.prescription</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">medcentrix_receta.report_receta</field>
+        <field name="report_file">medcentrix_receta.report_receta</field>
+        <field name="print_report_name">'Receta - %s' % (object.display_name)</field>
+        <field name="paperformat_id" ref="paperformat_receta_a4_horizontal"/>
+        <field name="binding_model_id" ref="mediflow.model_mediflow_prescription"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Icono de Odoo en la pestaña del navegador al abrir un reporte en HTML
+         (web.report_layout no declara favicon). Solo afecta a la vista previa. -->
+    <template id="report_layout_favicon" inherit_id="web.report_layout">
+        <xpath expr="//head/meta[@name='viewport']" position="after">
+            <link rel="shortcut icon" href="/web/static/img/favicon.ico" type="image/x-icon"/>
+        </xpath>
+    </template>
+
+    <!--
+        Receta médica (A.M. 00031-2020, art. 6).
+
+        Hereda el diseño de Odoo con web.external_layout: el encabezado (logo,
+        dirección, lema), el pie y el estilo salen de
+        Ajustes > Empresas > Configurar diseño de documentos.
+        Los colores de las barras toman el color primario de la empresa.
+    -->
+    <template id="report_receta">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="r" t-value="recetas[doc.id]"/>
+                <t t-set="o" t-value="doc"/>
+                <t t-set="company" t-value="r['company']"/>
+                <t t-set="pc" t-value="company.primary_color or '#212529'"/>
+                <t t-call="web.external_layout">
+                    <div class="page rx">
+                        <style>
+                            .rx { font-family: <t t-out="company.font or 'Lato'"/>, Arial, Helvetica, sans-serif; font-size: 9pt; color: #1a1a1a; }
+                            .rx-wrap { width: 100%; border-collapse: collapse; table-layout: fixed; }
+                            .rx-col { vertical-align: top; width: 50%; }
+                            .rx-left { padding-right: 12px; border-right: 1px dashed #777; }
+                            .rx-right { padding-left: 12px; }
+                            .rx-inner { width: 100%; height: 140mm; border-collapse: collapse; }
+                            .rx-inner td { padding: 0; }
+                            .rx-top { vertical-align: top; }
+                            .rx-inner td.rx-bottom { vertical-align: bottom; padding-top: 26px; }
+                            .rx-title { color: <t t-out="pc"/>; font-size: 14pt; font-weight: bold; margin: 0 0 4px 0; border-bottom: 2px solid <t t-out="pc"/>; padding-bottom: 2px; }
+                            .rx-num { float: right; font-size: 9pt; font-weight: normal; color: #1a1a1a; padding-top: 4px; }
+                            .rx-sec { background: <t t-out="pc"/>; color: #fff; font-weight: bold; font-size: 8.5pt; padding: 2px 6px; margin-top: 5px; }
+                            .rx-f { width: 100%; border-collapse: collapse; margin-top: 2px; }
+                            .rx-f td { vertical-align: bottom; padding: 1px 4px 1px 0; }
+                            .rx-l { font-size: 7.5pt; color: #444; display: block; }
+                            .rx-v { border-bottom: 1px solid #333; min-height: 14px; display: block; font-size: 10pt; font-weight: normal; padding-bottom: 1px; }
+                            .rx-t { width: 100%; border-collapse: collapse; margin-top: 3px; font-size: 8.5pt; }
+                            .rx-t th { background: #EDEDED; color: <t t-out="pc"/>; border: 1px solid #555; padding: 2px 3px; text-align: left; }
+                            .rx-t td { border: 1px solid #555; padding: 2px 3px; height: 16px; }
+                            .rx-box { border: 1px solid #555; min-height: 38px; padding: 3px 5px; margin-top: 2px; white-space: pre-line; font-size: 9pt; }
+                            .rx-cb { display:inline-block; width:9px; height:9px; border:1px solid #333; text-align:center; line-height:9px; font-size:8px; font-weight:bold; margin:0 3px -1px 0; }
+                            .rx-sig-line { width: 55%; margin: 0 auto; border-top: 1px solid #000; padding-top: 2px; font-size: 10px; text-align: center; }
+                            .rx-sig { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 10px; }
+                            .rx-sig-v { border-bottom: 1px solid #000; min-height: 18px; font-weight: normal; }
+                            .rx-foot { font-size: 7pt; color: #444; margin-top: 6px; }
+                        </style>
+                        <table class="rx-wrap">
+                            <tr>
+                                <!-- ===================== RECETA ===================== -->
+                                <td class="rx-col rx-left">
+                                    <table class="rx-inner">
+                                        <tr><td class="rx-top">
+                                            <div class="rx-title">RECETA MÉDICA <span class="rx-num">N.º <t t-out="r['number']"/></span></div>
+
+                                            <div class="rx-sec">DATOS GENERALES</div>
+                                            <table class="rx-f"><tr>
+                                                <td style="width:28%;"><span class="rx-l">Ciudad</span><span class="rx-v" t-out="r['city']"/></td>
+                                                <td style="width:28%;"><span class="rx-l">Fecha (DD/MM/AAAA)</span><span class="rx-v" t-out="r['date']"/></td>
+                                                <td><span class="rx-l">Establecimiento de salud</span><span class="rx-v" t-out="r['establishment']"/></td>
+                                            </tr></table>
+
+                                            <div class="rx-sec">DATOS DEL PACIENTE</div>
+                                            <table class="rx-f"><tr>
+                                                <td style="width:68%;"><span class="rx-l">Apellidos y nombres completos</span><span class="rx-v" t-out="r['patient_name']"/></td>
+                                                <td><span class="rx-l">Cédula / Identificación</span><span class="rx-v" t-out="r['patient_id']"/></td>
+                                            </tr></table>
+                                            <table class="rx-f"><tr>
+                                                <td style="width:34%;"><span class="rx-l">Edad</span><span class="rx-v" t-out="r['age']"/></td>
+                                                <td style="width:18%;"><span class="rx-l">Peso (kg)</span><span class="rx-v" t-out="r['weight']"/></td>
+                                                <td style="width:18%;"><span class="rx-l">CIE-10</span><span class="rx-v" t-out="r['diagnosis_code']"/></td>
+                                                <td><span class="rx-l">Diagnóstico</span><span class="rx-v" t-out="r['diagnosis']"/></td>
+                                            </tr></table>
+                                            <table class="rx-f"><tr>
+                                                <td><span class="rx-l">Antecedentes de alergias</span>
+                                                    <span class="rx-v">
+                                                        <span class="rx-cb"><t t-if="r['allergies_none']">X</t></span>No refiere
+                                                        &#160;&#160;&#160;
+                                                        <span class="rx-cb"><t t-if="not r['allergies_none']">X</t></span>Sí, ¿cuál?
+                                                        <t t-if="not r['allergies_none']"><t t-out="r['allergies']"/></t>
+                                                    </span></td>
+                                            </tr></table>
+
+                                            <div class="rx-sec">MEDICAMENTOS (Rp.)</div>
+                                            <table class="rx-t">
+                                                <tr><th style="width:30%;">Medicamento (DCI)</th><th>Concentración</th><th>Forma farmacéutica</th><th>Vía</th><th style="width:9%;">Cantidad</th><th>En letras</th></tr>
+                                                <tr t-foreach="r['lines']" t-as="l">
+                                                    <td><t t-out="l['medicine']"/></td><td t-out="l['concentration']"/><td t-out="l['form']"/>
+                                                    <td t-out="l['route']"/><td t-out="l['quantity']"/><td t-out="l['quantity_words']"/>
+                                                </tr>
+                                                <tr t-foreach="range(max(0, 3 - len(r['lines'])))" t-as="e"><td/><td/><td/><td/><td/><td/></tr>
+                                            </table>
+                                            <table class="rx-t">
+                                                <tr><th style="width:30%;">Medicamento (DCI)</th><th>Dosis</th><th>Frecuencia</th><th>Duración</th></tr>
+                                                <tr t-foreach="r['lines']" t-as="l">
+                                                    <td t-out="l['medicine']"/><td t-out="l['dose']"/><td t-out="l['frequency']"/><td t-out="l['duration']"/>
+                                                </tr>
+                                                <tr t-foreach="range(max(0, 3 - len(r['lines'])))" t-as="e"><td/><td/><td/><td/></tr>
+                                            </table>
+                                        </td></tr>
+                                        <tr><td class="rx-bottom">
+                                            <div class="rx-sig-line">Firma y sello del prescriptor</div>
+                                            <table class="rx-sig">
+                                                <tr>
+                                                    <td style="width:58%; padding-right:12px;">
+                                                        <div>Apellidos y nombres</div>
+                                                        <div class="rx-sig-v" t-out="r['doctor_name']"/>
+                                                    </td>
+                                                    <td>
+                                                        <div>Reg. profesional ACESS N.º</div>
+                                                        <div class="rx-sig-v" t-out="r['doctor_acess']"/>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                            <div class="rx-foot">Antimicrobianos: válida 3 días desde la prescripción (Art. 7). Tinta indeleble, un solo color, sin tachones ni enmendaduras (Art. 10). A.M. 00031-2020.</div>
+                                        </td></tr>
+                                    </table>
+                                </td>
+
+                                <!-- ============ INDICACIONES (DESPRENDIBLE) ============ -->
+                                <td class="rx-col rx-right">
+                                    <table class="rx-inner">
+                                        <tr><td class="rx-top">
+                                            <div class="rx-title">INDICACIONES PARA EL PACIENTE <span class="rx-num">N.º <t t-out="r['number']"/></span></div>
+                                            <table class="rx-f"><tr>
+                                                <td style="width:70%;"><span class="rx-l">Apellidos y nombres del paciente</span><span class="rx-v" t-out="r['patient_name']"/></td>
+                                                <td><span class="rx-l">Fecha (DD/MM/AAAA)</span><span class="rx-v" t-out="r['date']"/></td>
+                                            </tr></table>
+                                            <table class="rx-f"><tr>
+                                                <td><span class="rx-l">Establecimiento de salud</span><span class="rx-v" t-out="r['establishment']"/></td>
+                                            </tr></table>
+
+                                            <div class="rx-sec">CÓMO TOMAR SUS MEDICAMENTOS</div>
+                                            <table class="rx-t">
+                                                <tr><th style="width:32%;">Medicamento (DCI)</th><th>Dosis</th><th>Frecuencia</th><th>Vía</th><th>Duración</th></tr>
+                                                <tr t-foreach="r['lines']" t-as="l">
+                                                    <td><t t-out="l['medicine']"/> <t t-out="l['concentration']"/></td>
+                                                    <td t-out="l['dose']"/><td t-out="l['frequency']"/><td t-out="l['route']"/><td t-out="l['duration']"/>
+                                                </tr>
+                                                <tr t-foreach="range(max(0, 3 - len(r['lines'])))" t-as="e"><td/><td/><td/><td/><td/></tr>
+                                            </table>
+                                            <div t-if="r['instructions']" class="rx-box" style="min-height:0;" t-out="r['instructions']"/>
+
+                                            <div class="rx-sec">SIGNOS DE ALARMA: ACUDA DE INMEDIATO O LLAME A SU MÉDICO SI PRESENTA</div>
+                                            <div class="rx-box" t-out="r['warning_signs']"/>
+
+                                            <div class="rx-sec">RECOMENDACIONES NO FARMACOLÓGICAS</div>
+                                            <div class="rx-box" t-out="r['recommendations']"/>
+                                        </td></tr>
+                                        <tr><td class="rx-bottom">
+                                            <div class="rx-sig-line">Firma y sello del prescriptor</div>
+                                            <table class="rx-sig">
+                                                <tr>
+                                                    <td style="width:50%; padding-right:12px;">
+                                                        <div>Reg. profesional ACESS N.º</div>
+                                                        <div class="rx-sig-v" t-out="r['doctor_acess']"/>
+                                                    </td>
+                                                    <td>
+                                                        <div>Teléfono de contacto permanente</div>
+                                                        <div class="rx-sig-v" t-out="r['doctor_phone']"/>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td></tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

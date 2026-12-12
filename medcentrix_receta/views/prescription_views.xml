@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mediflow_prescription_form_receta" model="ir.ui.view">
+        <field name="name">mediflow.prescription.form.receta</field>
+        <field name="model">mediflow.prescription</field>
+        <field name="inherit_id" ref="mediflow.view_mediflow_prescription_form"/>
+        <field name="arch" type="xml">
+
+            <!-- fa-pills es de Font Awesome 5; Odoo 18 trae la 4.7 y el botón salía sin icono -->
+            <xpath expr="//button[@icon='fa-pills']" position="attributes">
+                <attribute name="icon">fa-shopping-basket</attribute>
+            </xpath>
+
+            <xpath expr="//button[@name='action_cancel']" position="after">
+                <button name="%(action_report_receta)d" type="action"
+                        string="Imprimir receta" class="oe_highlight"
+                        invisible="state == 'draft'"/>
+                <button name="action_preview_receta" type="object"
+                        string="Vista previa" class="btn-secondary"/>
+            </xpath>
+
+            <xpath expr="//page[@name='medications']" position="after">
+                <page string="Indicaciones al paciente" name="receta_indicaciones">
+                    <group>
+                        <field name="diagnosis_code" readonly="state != 'draft'"/>
+                        <field name="diagnosis" readonly="state != 'draft'"/>
+                        <field name="allergies" readonly="state != 'draft'"/>
+                        <field name="weight" readonly="state != 'draft'"/>
+                        <field name="warning_signs" readonly="state != 'draft'"
+                               placeholder="Ej.: fiebre persistente, dificultad para respirar..."/>
+                        <field name="recommendations" readonly="state != 'draft'"
+                               placeholder="Ej.: reposo, hidratación abundante, dieta blanda..."/>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

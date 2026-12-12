@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Orden del menú superior de MedCentrix siguiendo el flujo de atención:
+         Programación (reserva y turno) -> Clínico (cita médica) -> Cola ...
+         Solo cambia la secuencia de los menús de mediflow; no altera su contenido. -->
+    <record id="mediflow.menu_mediflow_scheduling_root" model="ir.ui.menu">
+        <field name="sequence">5</field>
+    </record>
+</odoo>

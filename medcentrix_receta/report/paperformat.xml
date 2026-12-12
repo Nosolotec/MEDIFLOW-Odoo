@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Márgenes y espaciado con espacio para el encabezado y el pie de
+         web.external_layout (mismas proporciones que los formatos A4 de Odoo). -->
+    <record id="paperformat_receta_a4_horizontal" model="report.paperformat">
+        <field name="name">Receta médica A4 horizontal</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">40</field>
+        <field name="margin_bottom">22</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">35</field>
+        <field name="dpi">90</field>
+    </record>
+</odoo>

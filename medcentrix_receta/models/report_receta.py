@@ -28,4 +28,5 @@ class ReportRecetaMedica(models.AbstractModel):
             "doc_model": "mediflow.prescription",
             "docs": docs,
             "recetas": recetas,
+            "responsive": bool(self.env.context.get("receta_responsive")),
         }

@@ -116,7 +116,13 @@ def _age_text(birthdate, ref_date):
 
 
 class MediflowPrescription(models.Model):
-    _inherit = "mediflow.prescription"
+    _name = "mediflow.prescription"
+    _inherit = ["mediflow.prescription", "portal.mixin"]
+
+    def _compute_access_url(self):
+        super()._compute_access_url()
+        for rx in self:
+            rx.access_url = "/my/recetas/%s" % rx.id
 
     allergies = fields.Text(
         string="Antecedentes de alergias",
@@ -224,15 +230,19 @@ class MediflowPrescription(models.Model):
         }
     
     def action_preview_receta(self):
-        """Abre la receta en HTML en una pestaña nueva, sin validar datos."""
+        """Abre la página de la receta en el portal (vista previa, sin validar datos)."""
         self.ensure_one()
         return {
             "type": "ir.actions.act_url",
-            "url": "/report/html/medcentrix_receta.report_receta/%s"
-                   "?context=%%7B%%22receta_vista_previa%%22%%3A%%20true%%7D" % self.id,
+            "url": self.get_portal_url(),
             "target": "self",
         }
 
+    def _get_report_base_filename(self):
+        """Nombre del PDF que descarga el portal."""
+        self.ensure_one()
+        return "Receta %s" % (self.name or self.id)
+    
     def get_receta_missing_fields(self, data=None):
         """Lista de datos obligatorios (art. 6) que faltan."""
         self.ensure_one()

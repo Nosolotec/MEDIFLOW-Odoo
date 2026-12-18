@@ -184,6 +184,8 @@ class MediflowPrescription(models.Model):
         P, PA, D, L = PRESCRIPTION_FIELDS, PATIENT_FIELDS, DOCTOR_FIELDS, LINE_FIELDS
         company = self.company_id if "company_id" in self._fields and self.company_id else self.env.company
         patient = _raw(self, P["patient"]) or self.env["res.partner"]
+        # La cédula está restringida por grupos en la ficha; se lee con sudo para validarla y imprimirla
+        patient = patient.sudo()
         doctor = _raw(self, P["doctor"]) or self.env["res.partner"]
         date_value = _raw(self, P["date"])
         birthdate = _raw(patient, PA["birthdate"])
@@ -251,6 +253,7 @@ class MediflowPrescription(models.Model):
         checks = [
             ("date", "Fecha de prescripción"),
             ("patient_name", "Apellidos y nombres del paciente"),
+            ("patient_id", "Cédula/identificación del paciente"),
             ("age", "Edad del paciente (fecha de nacimiento)"),
             ("allergies", "Antecedentes de alergias (o 'No refiere')"),
             ("doctor_name", "Nombre del prescriptor"),

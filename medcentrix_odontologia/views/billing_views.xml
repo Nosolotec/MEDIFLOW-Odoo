@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Cita odontológica: facturar desde MediFlow (una sola factura) -->
+    <record id="view_dental_visit_form_billing" model="ir.ui.view">
+        <field name="name">aerya.dental.visit.form.billing</field>
+        <field name="model">aerya.dental.visit</field>
+        <field name="inherit_id" ref="aerya_dental_practice.view_dental_visit_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_cancel']" position="after">
+                <field name="draft_charge_count" invisible="1"/>
+                <button name="action_create_invoice" type="object" string="Create Invoice"
+                        class="btn-primary"
+                        invisible="draft_charge_count == 0"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_invoices" type="object" class="oe_stat_button"
+                        icon="fa-pencil-square-o" invisible="invoice_count == 0">
+                    <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Plan de tratamiento: se oculta la factura propia de Aerya -->
+    <record id="view_dental_plan_form_billing" model="ir.ui.view">
+        <field name="name">aerya.dental.plan.form.billing</field>
+        <field name="model">aerya.dental.plan</field>
+        <field name="inherit_id" ref="aerya_dental_practice.view_dental_plan_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_invoice']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Tratamiento: servicio de MediFlow con el que se factura -->
+    <record id="view_dental_procedure_form_billing" model="ir.ui.view">
+        <field name="name">aerya.dental.procedure.form.billing</field>
+        <field name="model">aerya.dental.procedure</field>
+        <field name="inherit_id" ref="aerya_dental_practice.view_dental_procedure_form"/>
+        <field name="arch" type="xml">
+            <field name="product_id" position="after">
+                <field name="charge_master_id" invisible="not charge_master_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>

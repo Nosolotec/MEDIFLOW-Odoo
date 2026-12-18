@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Formulario de la visita: se escoge paciente y dentista de MediFlow -->
+    <record id="view_dental_visit_form_mediflow" model="ir.ui.view">
+        <field name="name">aerya.dental.visit.form.mediflow</field>
+        <field name="model">aerya.dental.visit</field>
+        <field name="inherit_id" ref="aerya_dental_practice.view_dental_visit_form"/>
+        <field name="arch" type="xml">
+            <!-- Los campos propios de Aerya quedan ocultos; se rellenan solos -->
+            <field name="patient_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="dentist_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <!-- Los tratamientos de la cita solo se escogen de un plan aceptado: no se pueden
+                 crear aquí (el botón "Nuevo" abría la ficha de Aerya con el usuario como dentista) -->
+            <xpath expr="//field[@name='item_ids']/list" position="attributes">
+                <attribute name="create">0</attribute>
+                <attribute name="link">1</attribute>
+            </xpath>
+            <!-- Título con el código de la cita, como en citas médicas -->
+            <xpath expr="//sheet/group" position="before">
+                <div class="oe_title" invisible="not code">
+                    <h1><field name="code" readonly="1"/></h1>
+                </div>
+            </xpath>
+            <!-- La duración deja de mostrarse: ahora se edita la fecha de fin (la duración
+                 se sigue guardando por debajo, Aerya la usa) -->
+            <field name="duration" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="date_end" position="attributes">
+                <attribute name="readonly">state in ('done', 'missed')</attribute>
+            </field>
+            <field name="patient_id" position="before">
+                <!-- Sin crear pacientes desde aquí: se crean en Clínico > Pacientes -->
+                <field name="mediflow_patient_id" readonly="id"
+                       required="1"
+                       options="{'no_create': True, 'no_quick_create': True, 'no_open': True}"/>
+                <field name="practitioner_id" required="1"
+                       options="{'no_create': True, 'no_quick_create': True}"/>
+                <field name="facility_id" options="{'no_create': True}"
+                       readonly="state in ('done', 'missed', 'cancel')"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Lista: paciente y dentista de MediFlow (los de Aerya mostraban el contacto con su
+         empresa y el usuario interno) -->
+    <record id="view_dental_visit_tree_mediflow" model="ir.ui.view">
+        <field name="name">aerya.dental.visit.tree.mediflow</field>
+        <field name="model">aerya.dental.visit</field>
+        <field name="inherit_id" ref="aerya_dental_practice.view_dental_visit_tree"/>
+        <field name="arch" type="xml">
+            <field name="date_start" position="before">
+                <field name="code"/>
+            </field>
+            <field name="patient_id" position="replace">
+                <field name="mediflow_patient_id"/>
+            </field>
+            <field name="dentist_id" position="replace">
+                <field name="practitioner_id" optional="show"/>
+            </field>        </field>
+    </record>
+
+    <!-- Calendario: etiqueta y color por paciente y dentista de MediFlow -->
+    <record id="view_dental_visit_calendar_mediflow" model="ir.ui.view">
+        <field name="name">aerya.dental.visit.calendar.mediflow</field>
+        <field name="model">aerya.dental.visit</field>
+        <field name="inherit_id" ref="aerya_dental_practice.view_dental_visit_calendar"/>
+        <field name="arch" type="xml">
+            <calendar position="attributes">
+                <attribute name="color">practitioner_id</attribute>
+            </calendar>
+            <field name="patient_id" position="replace">
+                <field name="mediflow_patient_id"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Búsqueda: también por paciente y dentista de MediFlow -->
+    <record id="view_dental_visit_search_mediflow" model="ir.ui.view">
+        <field name="name">aerya.dental.visit.search.mediflow</field>
+        <field name="model">aerya.dental.visit</field>
+        <field name="inherit_id" ref="aerya_dental_practice.view_dental_visit_search"/>
+        <field name="arch" type="xml">
+            <field name="patient_id" position="before">
+                <field name="mediflow_patient_id"/>
+                <field name="practitioner_id"/>
+            </field>
+            <filter name="group_dentist" position="after">
+                <filter name="group_practitioner" string="Dentist (MediFlow)"
+                        context="{'group_by': 'practitioner_id'}"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Calendario de Programación: sin creación rápida. El calendario de Odoo envía un
+         default_name vacío al crear rápido, que reemplazaba la referencia por defecto
+         y daba el error "Campos no válidos: Referencia". Así abre el formulario completo. -->
+    <record id="view_mediflow_appointment_calendar_fix" model="ir.ui.view">
+        <field name="name">mediflow.appointment.calendar.fix</field>
+        <field name="model">mediflow.appointment</field>
+        <field name="inherit_id" ref="mediflow.view_mediflow_appointment_calendar"/>
+        <field name="arch" type="xml">
+            <calendar position="attributes">
+                <attribute name="quick_create">0</attribute>
+            </calendar>
+        </field>
+    </record>
+</odoo>

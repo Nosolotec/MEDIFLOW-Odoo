@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Código de la cita odontológica: DEN/2026/000001 (mismo formato que ENC/ y APT/) -->
+    <record id="seq_dental_visit" model="ir.sequence">
+        <field name="name">Dental Appointment</field>
+        <field name="code">medcentrix.dental.visit</field>
+        <field name="prefix">DEN/%(year)s/</field>
+        <field name="padding">6</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

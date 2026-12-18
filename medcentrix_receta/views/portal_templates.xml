@@ -22,7 +22,7 @@
                     <t t-set="classes" t-value="'col-lg-4 col-xxl-3 d-print-none'"/>
 
                     <t t-set="title">
-                        <h2 class="mb-0 text-break mx-auto" t-out="receta.name"/>
+                        <h2 class="mb-0 text-break mx-auto" t-out="receta.number_display"/>
                     </t>
 
                     <t t-set="entries">
@@ -92,7 +92,7 @@
                 <t t-else="">Recetas</t>
             </li>
             <li t-if="page_name == 'receta'" class="breadcrumb-item active">
-                <t t-out="receta.name"/>
+                <t t-out="receta.number_display"/>
             </li>
         </xpath>
     </template>
@@ -129,7 +129,7 @@
                 </thead>
                 <tbody>
                     <tr t-foreach="recetas" t-as="rx">
-                        <td><a t-att-href="rx.get_portal_url()"><t t-out="rx.name"/></a></td>
+                        <td><a t-att-href="rx.get_portal_url()"><t t-out="rx.number_display"/></a></td>
                         <td><t t-out="rx.patient_id.display_name"/></td>
                         <td><span t-field="rx.prescribed_date" t-options="{'widget': 'date'}"/></td>
                         <td class="text-end">

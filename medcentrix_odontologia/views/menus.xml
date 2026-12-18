@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Acción propia para que el título (migas de pan) diga "Dental Appointments" y no "Visits".
+         Usa las mismas vistas de Aerya (lista y formulario; sin calendario para que no
+         aparezcan los botones de cambio de vista). -->
+    <record id="action_dental_appointment_visit" model="ir.actions.act_window">
+        <field name="name">Dental Appointments</field>
+        <field name="res_model">aerya.dental.visit</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Sección propia de odontología en el menú principal de MediFlow (junto a Clínico).
+         Reutiliza las pantallas de Aerya; el menú de Aerya lo oculta producción. -->
+    <menuitem id="menu_dental_section"
+              name="Dentistry"
+              parent="mediflow.menu_mediflow_root"
+              sequence="15"
+              groups="aerya_dental_practice.group_dental_assistant,aerya_dental_practice.group_dental_dentist,aerya_dental_practice.group_dental_manager"/>
+
+    <menuitem id="menu_dental_appointments"
+              name="Dental Appointments"
+              parent="menu_dental_section"
+              action="action_dental_appointment_visit"
+              sequence="10"/>
+
+    <menuitem id="menu_dental_plans"
+              name="Treatment Plans"
+              parent="menu_dental_section"
+              action="aerya_dental_practice.action_dental_plan"
+              sequence="20"
+              groups="aerya_dental_practice.group_dental_dentist,aerya_dental_practice.group_dental_manager"/>
+
+    <menuitem id="menu_dental_pending"
+              name="Pending Treatments"
+              parent="menu_dental_section"
+              action="aerya_dental_practice.action_dental_item"
+              sequence="30"/>
+
+    <menuitem id="menu_dental_findings"
+              name="Findings"
+              parent="menu_dental_section"
+              action="aerya_dental_practice.action_dental_finding"
+              sequence="40"/>
+
+    <!-- Recetas odontológicas: las recetas enlazadas a una cita odontológica. Se separan
+         de las recetas médicas, que ahora excluyen las odontológicas. -->
+    <record id="action_dental_prescription" model="ir.actions.act_window">
+        <field name="name">Dental Prescriptions</field>
+        <field name="res_model">mediflow.prescription</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('dental_visit_id', '!=', False)]</field>
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+
+    <record id="mediflow.action_mediflow_prescription" model="ir.actions.act_window">
+        <field name="domain">[('dental_visit_id', '=', False)]</field>
+    </record>
+
+    <menuitem id="menu_dental_prescriptions"
+              name="Prescriptions"
+              parent="menu_dental_section"
+              action="action_dental_prescription"
+              sequence="25"/>
+
+    <!-- Configuración de odontología: va en la Configuración general de MediFlow, con
+         "Dental" en el nombre para identificar que pertenece a odontología -->
+    <menuitem id="menu_dental_procedures"
+              name="Dental Treatments and Prices"
+              parent="mediflow.menu_mediflow_config"
+              action="aerya_dental_practice.action_dental_procedure"
+              sequence="90"
+              groups="aerya_dental_practice.group_dental_manager"/>
+
+    <menuitem id="menu_dental_finding_types"
+              name="Dental Finding Types"
+              parent="mediflow.menu_mediflow_config"
+              action="aerya_dental_practice.action_dental_type"
+              sequence="91"
+              groups="aerya_dental_practice.group_dental_manager"/>
+</odoo>

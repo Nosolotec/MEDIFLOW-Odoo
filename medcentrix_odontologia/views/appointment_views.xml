@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Cita de Programación: botón de iniciar cita odontológica para dentistas -->
+    <record id="view_mediflow_appointment_form_dental" model="ir.ui.view">
+        <field name="name">mediflow.appointment.form.dental</field>
+        <field name="model">mediflow.appointment</field>
+        <field name="inherit_id" ref="mediflow.view_mediflow_appointment_form"/>
+        <field name="arch" type="xml">
+            <!-- Para dentistas se oculta 'Confirm / Check-in': 'Start Dental Appointment' ya
+                 confirma la cita, y así no se confunde con el flujo de cita médica -->
+            <xpath expr="//button[@name='action_confirm']" position="attributes">
+                <attribute name="invisible">state != 'booked' or is_dental</attribute>
+            </xpath>
+            <!-- Para dentistas se oculta 'Start Consultation' (crearía una cita médica) -->
+            <xpath expr="//button[@name='action_start_consult']" position="attributes">
+                <attribute name="invisible">state not in ('confirmed',) or is_dental</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_start_consult']" position="after">
+                <!-- Antes de empezar: iniciar. Ya en consulta: abrir la visita existente -->
+                <button name="action_start_dental" type="object" string="Start Dental Appointment"
+                        class="btn-primary"
+                        invisible="not is_dental or state not in ('booked', 'confirmed')"/>
+                <button name="action_start_dental" type="object" string="Open Dental Appointment"
+                        class="btn-primary"
+                        invisible="not is_dental or state != 'in_consult'"/>
+            </xpath>
+            <xpath expr="//field[@name='encounter_id']" position="after">
+                <field name="is_dental" invisible="1"/>
+                <field name="dental_visit_ids" invisible="not dental_visit_ids">
+                    <list>
+                        <field name="date_start"/>
+                        <field name="state"/>
+                    </list>
+                </field>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Formulario de la visita: cita de origen y sin el botón del calendario estándar -->
+    <record id="view_dental_visit_form_appointment" model="ir.ui.view">
+        <field name="name">aerya.dental.visit.form.appointment</field>
+        <field name="model">aerya.dental.visit</field>
+        <field name="inherit_id" ref="aerya_dental_practice.view_dental_visit_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_open_event']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <!-- Estado visible con las 3 fases: Planned / In Progress / Done -->
+            <xpath expr="//header/field[@name='state']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//header/field[@name='state']" position="after">
+                <field name="progress_state" widget="statusbar"
+                       statusbar_visible="planned,in_progress,done"/>
+            </xpath>
+            <!-- Botón inteligente de recetas, como en la cita médica -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_prescriptions" type="object"
+                        class="oe_stat_button" icon="fa-medkit"
+                        invisible="not id">
+                    <field name="prescription_count" widget="statinfo" string="Prescriptions"/>
+                </button>
+            </xpath>
+            <field name="reason" position="after">
+                <field name="mediflow_appointment_id" invisible="not mediflow_appointment_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>

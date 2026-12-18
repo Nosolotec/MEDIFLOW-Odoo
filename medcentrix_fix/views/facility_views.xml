@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mediflow_facility_tree" model="ir.ui.view">
+        <field name="name">mediflow.facility.tree</field>
+        <field name="model">mediflow.facility</field>
+        <field name="arch" type="xml">
+            <list string="Medical Establishments" editable="bottom">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_mediflow_facility" model="ir.actions.act_window">
+        <field name="name">Medical Establishments</field>
+        <field name="res_model">mediflow.facility</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- En la Configuración de MediFlow, junto a Especialidades -->
+    <menuitem id="menu_mediflow_facilities"
+              name="Medical Establishments"
+              parent="mediflow.menu_mediflow_config"
+              action="action_mediflow_facility"
+              sequence="25"/>
+</odoo>

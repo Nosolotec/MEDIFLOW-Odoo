@@ -5,6 +5,7 @@ AJUSTE AQUÍ los nombres técnicos de los campos de MedCentrix.
 Si un campo no existe en su modelo, el reporte lo deja en blanco (no falla);
 la validación de obligatorios avisará antes de imprimir.
 """
+import re
 from datetime import datetime
 
 from dateutil.relativedelta import relativedelta
@@ -159,11 +160,32 @@ class MediflowPrescription(models.Model):
         help="Indicaciones no medicamentosas: reposo, dieta, hidratación, etc.",
     )
 
+    number_display = fields.Char(
+        string="N.º de receta",
+        compute="_compute_number_display",
+        help="Número de la receta sin el prefijo (RX/año/), con 7 dígitos.",
+    )
+
     weight = fields.Float(
         string="Peso (kg)",
         compute="_compute_weight", store=True, readonly=False,
         help="Último peso registrado en los signos vitales de la cita médica.",
     )
+
+    @api.depends("name")
+    def _compute_number_display(self):
+        """Solo la numeración, a 7 dígitos: RX/2026/000012 -> 0000012."""
+        for rx in self:
+            found = re.search(r"(\d+)$", rx.name or "")
+            rx.number_display = found.group(1).zfill(7) if found else (rx.name or "")
+
+    @api.depends("name")
+    def _compute_display_name(self):
+        """En pantallas y enlaces la receta se muestra solo con su numeración."""
+        super()._compute_display_name()
+        for rx in self:
+            if rx.name:
+                rx.display_name = rx.number_display
 
     @api.depends("encounter_id.vital_ids.weight", "encounter_id.vital_ids.measured_at")
     def _compute_weight(self):
@@ -177,6 +199,12 @@ class MediflowPrescription(models.Model):
             problems = rx.encounter_id.problem_ids
             rx.diagnosis_code = ", ".join(filter(None, problems.mapped("icd_code")))
             rx.diagnosis = "; ".join(filter(None, problems.mapped("name")))
+
+    def _get_establishment(self, company):
+        """Establecimiento que se imprime en la receta: el de la cita médica (campo
+        facility_id, que agrega medcentrix_fix) o, si no hay, el nombre de la empresa."""
+        self.ensure_one()
+        return _text(self.encounter_id.sudo(), "facility_id") or company.name or ""
 
     def get_receta_report_data(self):
         """Devuelve un dict con todo lo que imprime la receta."""
@@ -210,9 +238,9 @@ class MediflowPrescription(models.Model):
         return {
             "company": company,
             "city": company.city or "",
-            "number": _text(self, P["number"]),
+            "number": self.number_display or _text(self, P["number"]),
             "date": _text(self, P["date"]),
-            "establishment": company.name or "",
+            "establishment": self._get_establishment(company),
             "patient_name": _text(patient, PA["name"]),
             "patient_id": _text(patient, PA["identification"]),
             "age": age_text,

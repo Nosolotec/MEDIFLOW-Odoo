@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Especialidad base; noupdate=1 para que cambios manuales no se sobrescriban al actualizar -->
+    <record id="specialty_dental" model="mediflow.specialty">
+        <field name="name">Dentistry</field>
+        <field name="code">DENTAL</field>
+    </record>
+</odoo>

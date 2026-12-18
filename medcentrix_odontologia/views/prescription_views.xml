@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Pestaña de indicaciones (medcentrix_receta): sin peso 
+         en recetas odontológicas -->
+    <record id="view_mediflow_prescription_form_receta_dental" model="ir.ui.view">
+        <field name="name">mediflow.prescription.form.receta.dental</field>
+        <field name="model">mediflow.prescription</field>
+        <field name="inherit_id" ref="medcentrix_receta.view_mediflow_prescription_form_receta"/>
+        <field name="arch" type="xml">
+            <field name="weight" position="attributes">
+                <attribute name="invisible">dental_visit_id</attribute>
+            </field>
+            <field name="recommendations" position="after">
+                <field name="dental_visit_id" invisible="1"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Receta emitida desde una cita odontológica: se muestra la cita odontológica y
+         se oculta el selector de citas médicas -->
+    <record id="view_mediflow_prescription_form_dental" model="ir.ui.view">
+        <field name="name">mediflow.prescription.form.dental</field>
+        <field name="model">mediflow.prescription</field>
+        <field name="inherit_id" ref="mediflow.view_mediflow_prescription_form"/>
+        <field name="arch" type="xml">
+            <field name="encounter_id" position="attributes">
+                <attribute name="invisible">dental_visit_id</attribute>
+            </field>
+            <field name="encounter_id" position="after">
+                <field name="dental_visit_id" invisible="not dental_visit_id" readonly="1"/>
+            </field>
+        </field>
+    </record>
+</odoo>

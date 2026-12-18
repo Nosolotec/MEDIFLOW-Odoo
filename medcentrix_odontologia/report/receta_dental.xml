@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Receta odontológica: reutiliza el reporte de medcentrix_receta (el mismo que usa
+         el portal) y solo cambia lo propio de odontología cuando la receta viene de una
+         cita odontológica. Las recetas médicas no cambian. -->
+    <template id="report_receta_dental" inherit_id="medcentrix_receta.report_receta">
+
+        <!-- Título -->
+        <xpath expr="(//div[hasclass('rx-title')])[1]" position="replace">
+            <div class="rx-title">
+                <t t-if="r.get('is_dental')">DENTAL PRESCRIPTION</t>
+                <t t-else="">RECETA MÉDICA</t>
+                <span class="rx-num">N.º <t t-out="r['number']"/></span>
+            </div>
+        </xpath>
+
+        <!-- El peso no aplica en odontología -->
+        <xpath expr="//td[span[normalize-space(text())='Peso (kg)']]" position="attributes">
+            <attribute name="t-if">not r.get('is_dental')</attribute>
+        </xpath>
+
+    </template>
+</odoo>

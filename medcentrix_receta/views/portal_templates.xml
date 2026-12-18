@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Página de la receta en el portal. Hereda de portal.portal_sidebar,
+         igual que account.portal_invoice_page. -->
+    <template id="portal_receta_page" name="Receta médica (portal)"
+              inherit_id="portal.portal_sidebar" primary="True">
+        <xpath expr="//div[hasclass('o_portal_sidebar')]" position="inside">
+
+            <!-- Caja celeste: "vista previa del portal de clientes / volver al modo de edición" -->
+            <t t-set="o_portal_fullwidth_alert" groups="base.group_user">
+                <t t-call="portal.portal_back_in_edit_mode">
+                    <t t-set="backend_url"
+                       t-value="'/odoo/mediflow.prescription/%s' % receta.id"/>
+                </t>
+            </t>
+
+            <div class="row o_portal_receta_sidebar">
+
+                <!-- Columna izquierda -->
+                <t t-call="portal.portal_record_sidebar">
+                    <t t-set="classes" t-value="'col-lg-4 col-xxl-3 d-print-none'"/>
+
+                    <t t-set="title">
+                        <h2 class="mb-0 text-break mx-auto" t-out="receta.number_display"/>
+                    </t>
+
+                    <t t-set="entries">
+                        <ul class="list-group list-group-flush flex-wrap flex-row flex-lg-column">
+                            <li class="list-group-item flex-grow-1">
+                                <div class="o_download_pdf btn-toolbar flex-sm-nowrap">
+                                    <div class="btn-group flex-grow-1 mb-1">
+                                        <a class="btn btn-secondary o_download_btn"
+                                           t-att-href="receta.get_portal_url(report_type='pdf', download=True)"
+                                           title="Descargar">
+                                            <i class="fa fa-download"/> Descargar
+                                        </a>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="list-group-item flex-grow-1" t-if="receta.practitioner_id">
+                                <div class="small mb-1"><strong class="text-muted">Emitida por</strong></div>
+                                <div t-out="receta.practitioner_id.display_name"/>
+                            </li>
+
+                            <li class="list-group-item flex-grow-1" t-if="receta.patient_id">
+                                <div class="small mb-1"><strong class="text-muted">Paciente</strong></div>
+                                <div t-out="receta.patient_id.display_name"/>
+                            </li>
+
+                            <li class="list-group-item flex-grow-1" t-if="receta.prescribed_date">
+                                <div class="small mb-1"><strong class="text-muted">Fecha</strong></div>
+                                <div t-field="receta.prescribed_date" t-options="{'widget': 'date'}"/>
+                            </li>
+
+                            <li class="list-group-item flex-grow-1">
+                                <div class="small mb-1"><strong class="text-muted">Estado</strong></div>
+                                <span class="badge text-bg-secondary"
+                                      t-out="dict(receta._fields['state']._description_selection(receta.env)).get(receta.state)"/>
+                            </li>
+                        </ul>
+                    </t>
+                </t>
+
+                <!-- Columna derecha: la receta en HTML y debajo el historial de comunicación -->
+                <div class="col-lg-8 col-xxl-9">
+                    <div id="receta_content" class="o_portal_html_view shadow p-3">
+                        <iframe id="receta_html" class="mt-3 mt-md-0 d-block w-100"
+                                style="min-height: 85vh; border: 0;"
+                                t-att-src="receta.get_portal_url(report_type='html')"/>
+                    </div>
+
+                    <!-- Chatter nativo del portal (mail.thread de la receta) -->
+                    <div id="receta_communication" class="mt-4">
+                        <h2>Historial de comunicación</h2>
+                        <t t-call="portal.message_thread">
+                            <t t-set="object" t-value="receta"/>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Migas de pan: Inicio / Recetas / RX/2026/000007 (igual que Facturas / Fact ...) -->
+    <template id="portal_breadcrumbs_receta" inherit_id="portal.portal_breadcrumbs">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name in ('receta', 'receta_list')"
+                t-attf-class="breadcrumb-item #{'active' if page_name == 'receta_list' else ''}">
+                <a t-if="page_name == 'receta'" href="/my/recetas">Recetas</a>
+                <t t-else="">Recetas</t>
+            </li>
+            <li t-if="page_name == 'receta'" class="breadcrumb-item active">
+                <t t-out="receta.number_display"/>
+            </li>
+        </xpath>
+    </template>
+
+    <!-- Tarjeta «Recetas» en Mi cuenta (/my), igual que «Sus facturas» -->
+    <template id="portal_my_home_receta" name="Recetas" inherit_id="portal.portal_my_home"
+              customize_show="True" priority="30">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="portal_client_category_enable" t-value="True"/>
+        </xpath>
+        <div id="portal_client_category" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Sus recetas</t>
+                <t t-set="url" t-value="'/my/recetas'"/>
+                <t t-set="text">Consulte y descargue sus recetas médicas</t>
+                <t t-set="placeholder_count" t-value="'receta_count'"/>
+            </t>
+        </div>
+    </template>
+
+    <!-- Lista de recetas: /my/recetas -->
+    <template id="portal_my_recetas" name="Mis recetas">
+        <t t-call="portal.portal_layout">
+            <h3 class="my-3">Recetas</h3>
+            <p t-if="not recetas" class="alert alert-warning">No hay recetas para mostrar.</p>
+            <t t-if="recetas" t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th>Receta</th>
+                        <th>Paciente</th>
+                        <th>Fecha</th>
+                        <th class="text-end">Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="recetas" t-as="rx">
+                        <td><a t-att-href="rx.get_portal_url()"><t t-out="rx.number_display"/></a></td>
+                        <td><t t-out="rx.patient_id.display_name"/></td>
+                        <td><span t-field="rx.prescribed_date" t-options="{'widget': 'date'}"/></td>
+                        <td class="text-end">
+                            <span class="badge text-bg-secondary"
+                                  t-out="dict(rx._fields['state']._description_selection(rx.env)).get(rx.state)"/>
+                        </td>
+                    </tr>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+</odoo>

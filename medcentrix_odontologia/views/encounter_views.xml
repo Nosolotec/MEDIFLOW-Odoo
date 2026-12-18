@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Cita médica: no se ofrecen los profesionales odontológicos (ellos atienden en
+         Dental Appointments). Solo afecta al selector, no borra ni bloquea datos. -->
+    <record id="view_mediflow_encounter_form_no_dental" model="ir.ui.view">
+        <field name="name">mediflow.encounter.form.no.dental</field>
+        <field name="model">mediflow.encounter</field>
+        <field name="inherit_id" ref="mediflow.view_mediflow_encounter_form"/>
+        <field name="arch" type="xml">
+            <field name="practitioner_id" position="attributes">
+                <attribute name="domain">[('is_dental', '=', False)]</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Oculta en Contactos la pestaña "Dental" y los botones que agrega Aerya: la ficha
+         dental vive ahora en la ficha del paciente MediFlow. No se modifica Aerya. -->
+    <record id="view_partner_form_dental_hidden" model="ir.ui.view">
+        <field name="name">res.partner.form.dental.hidden</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="aerya_dental_practice.view_partner_form_dental"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_open_dental_plans']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_open_dental_visits']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='dental']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

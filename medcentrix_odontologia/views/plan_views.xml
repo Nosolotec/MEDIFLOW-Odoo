@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Plan de tratamiento: se escoge paciente y dentista de MediFlow -->
+    <record id="view_dental_plan_form_mediflow" model="ir.ui.view">
+        <field name="name">aerya.dental.plan.form.mediflow</field>
+        <field name="model">aerya.dental.plan</field>
+        <field name="inherit_id" ref="aerya_dental_practice.view_dental_plan_form"/>
+        <field name="arch" type="xml">
+            <!-- Los campos de Aerya (contacto y usuario) quedan ocultos; se rellenan solos -->
+            <field name="patient_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="dentist_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="patient_id" position="before">
+                <!-- Los pacientes se crean en Clínico > Pacientes, no desde aquí -->
+                <field name="mediflow_patient_id" required="1" readonly="state != 'proposed'"
+                       options="{'no_create': True, 'no_quick_create': True, 'no_open': True}"/>
+                <field name="practitioner_id" required="1" readonly="state != 'proposed'"
+                       options="{'no_create': True, 'no_quick_create': True}"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Lista de planes -->
+    <record id="view_dental_plan_tree_mediflow" model="ir.ui.view">
+        <field name="name">aerya.dental.plan.tree.mediflow</field>
+        <field name="model">aerya.dental.plan</field>
+        <field name="inherit_id" ref="aerya_dental_practice.view_dental_plan_tree"/>
+        <field name="arch" type="xml">
+            <field name="patient_id" position="replace">
+                <field name="mediflow_patient_id"/>
+            </field>
+            <field name="dentist_id" position="replace">
+                <field name="practitioner_id"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Búsqueda de planes -->
+    <record id="view_dental_plan_search_mediflow" model="ir.ui.view">
+        <field name="name">aerya.dental.plan.search.mediflow</field>
+        <field name="model">aerya.dental.plan</field>
+        <field name="inherit_id" ref="aerya_dental_practice.view_dental_plan_search"/>
+        <field name="arch" type="xml">
+            <field name="patient_id" position="before">
+                <field name="mediflow_patient_id"/>
+                <field name="practitioner_id"/>
+            </field>
+            <filter name="group_dentist" position="after">
+                <filter name="group_practitioner" string="Dentist (MediFlow)"
+                        context="{'group_by': 'practitioner_id'}"/>
+            </filter>
+        </field>
+    </record>
+
+    <!-- Tratamientos pendientes -->
+    <record id="view_dental_item_tree_mediflow" model="ir.ui.view">
+        <field name="name">aerya.dental.plan.item.tree.mediflow</field>
+        <field name="model">aerya.dental.plan.item</field>
+        <field name="inherit_id" ref="aerya_dental_practice.view_dental_item_tree"/>
+        <field name="arch" type="xml">
+            <field name="patient_id" position="replace">
+                <field name="mediflow_patient_id"/>
+            </field>
+        </field>
+    </record>
+    <!-- Ficha del tratamiento del plan: igual a la que Aerya genera sola (mismos campos y
+         disposición), pero con el paciente y el profesional de MediFlow en lugar del
+         contacto y del usuario de Odoo. -->
+    <record id="view_dental_item_form_mediflow" model="ir.ui.view">
+        <field name="name">aerya.dental.plan.item.form.mediflow</field>
+        <field name="model">aerya.dental.plan.item</field>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <form string="Plan Treatment">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="plan_id"/>
+                            <field name="company_id"/>
+                            <field name="practitioner_id"/>
+                            <field name="procedure_id"/>
+                            <field name="tooth"/>
+                            <field name="quantity"/>
+                            <field name="discount" groups="aerya_dental_practice.group_dental_dentist,aerya_dental_practice.group_dental_manager"/>
+                            <field name="state"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="mediflow_patient_id"/>
+                            <field name="currency_id"/>
+                            <field name="plan_state"/>
+                            <field name="scope"/>
+                            <field name="surfaces"/>
+                            <field name="price_unit" groups="aerya_dental_practice.group_dental_dentist,aerya_dental_practice.group_dental_manager"/>
+                            <field name="amount" groups="aerya_dental_practice.group_dental_dentist,aerya_dental_practice.group_dental_manager"/>
+                            <field name="done_date"/>
+                            <field name="charge_item_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="visit_ids"/>
+                        <field name="finding_ids"/>
+                        <field name="note"/>
+                        <field name="invoice_line_ids"/>
+                        <field name="invoiced"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_dental_item_search_mediflow" model="ir.ui.view">
+        <field name="name">aerya.dental.plan.item.search.mediflow</field>
+        <field name="model">aerya.dental.plan.item</field>
+        <field name="inherit_id" ref="aerya_dental_practice.view_dental_item_search"/>
+        <field name="arch" type="xml">
+            <field name="patient_id" position="before">
+                <field name="mediflow_patient_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>

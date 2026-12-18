@@ -1,0 +1,455 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* medcentrix_odontologia
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: es\n"
+"Plural-Forms: \n"
+
+#. module: medcentrix_odontologia
+#. odoo-python
+#: code:addons/medcentrix_odontologia/models/dental_plan_item.py:0
+msgid "%s has no MediFlow patient: the treatment cannot be billed."
+msgstr "%s no tiene paciente de MediFlow: el tratamiento no se puede facturar."
+
+#. module: medcentrix_odontologia
+#: model:ir.model,name:medcentrix_odontologia.model_mediflow_appointment
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_aerya_dental_visit__mediflow_appointment_id
+msgid "Appointment"
+msgstr "Cita"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,help:medcentrix_odontologia.field_aerya_dental_visit__code
+msgid "Appointment code. Visits created before this module have none."
+msgstr "Código de la cita. Las visitas creadas antes de este módulo no lo tienen."
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,help:medcentrix_odontologia.field_aerya_dental_visit__mediflow_appointment_id
+msgid "Appointment of the MediFlow schedule this visit comes from."
+msgstr "Cita de la programación de MediFlow de la que viene esta visita."
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_aerya_dental_procedure__charge_master_id
+msgid "Billing Service"
+msgstr "Servicio de facturación"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields.selection,name:medcentrix_odontologia.selection__aerya_dental_visit__progress_state__cancel
+msgid "Cancelled"
+msgstr "Cancelada"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_aerya_dental_plan_item__charge_item_id
+msgid "Charge"
+msgstr "Cargo"
+
+#. module: medcentrix_odontologia
+#: model:ir.model,name:medcentrix_odontologia.model_mediflow_charge_item
+msgid "Charge Item (ChargeItem)"
+msgstr "Cargo (ChargeItem)"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_aerya_dental_visit__charge_item_ids
+msgid "Charges"
+msgstr "Cargos"
+
+#. module: medcentrix_odontologia
+#: model_terms:ir.ui.view,arch_db:medcentrix_odontologia.view_dental_visit_form_billing
+msgid "Create Invoice"
+msgstr "Crear factura"
+
+#. module: medcentrix_odontologia
+#: model_terms:ir.ui.view,arch_db:medcentrix_odontologia.report_receta_dental
+msgid "DENTAL PRESCRIPTION"
+msgstr "RECETA ODONTOLÓGICA"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_aerya_dental_visit__date_end
+msgid "Date End"
+msgstr "Fecha de fin"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_aerya_dental_visit__code
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_mediflow_appointment__is_dental
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_mediflow_charge_item__dental_visit_id
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_mediflow_prescription__dental_visit_id
+msgid "Dental Appointment"
+msgstr "Cita odontológica"
+
+#. module: medcentrix_odontologia
+#: model:ir.actions.act_window,name:medcentrix_odontologia.action_dental_appointment_visit
+#: model:ir.ui.menu,name:medcentrix_odontologia.menu_dental_appointments
+msgid "Dental Appointments"
+msgstr "Citas odontológicas"
+
+#. module: medcentrix_odontologia
+#: model:ir.ui.menu,name:medcentrix_odontologia.menu_dental_finding_types
+msgid "Dental Finding Types"
+msgstr "Tipos de hallazgo odontológico"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_mediflow_practitioner__is_dental
+msgid "Dental Practitioner"
+msgstr "Profesional odontológico"
+
+#. module: medcentrix_odontologia
+#: model:ir.actions.act_window,name:medcentrix_odontologia.action_dental_prescription
+msgid "Dental Prescriptions"
+msgstr "Recetas odontológicas"
+
+#. module: medcentrix_odontologia
+#: model:ir.ui.menu,name:medcentrix_odontologia.menu_dental_procedures
+msgid "Dental Treatments and Prices"
+msgstr "Tratamientos y precios odontológicos"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_mediflow_appointment__dental_visit_ids
+msgid "Dental Visits"
+msgstr "Citas odontológicas"
+
+#. module: medcentrix_odontologia
+#: model:ir.model,name:medcentrix_odontologia.model_aerya_dental_procedure
+msgid "Dental treatment (price list entry)"
+msgstr "Tratamiento odontológico (lista de precios)"
+
+#. module: medcentrix_odontologia
+#: model:ir.model,name:medcentrix_odontologia.model_aerya_dental_plan
+msgid "Dental treatment plan"
+msgstr "Plan de tratamiento odontológico"
+
+#. module: medcentrix_odontologia
+#: model:ir.model,name:medcentrix_odontologia.model_aerya_dental_plan_item
+msgid "Dental treatment plan item"
+msgstr "Tratamiento del plan odontológico"
+
+#. module: medcentrix_odontologia
+#. odoo-python
+#: code:addons/medcentrix_odontologia/models/dental_plan.py:0
+msgid ""
+"Dental treatments are billed through MediFlow: open the dental appointment "
+"and use Create Invoice."
+msgstr ""
+"Los tratamientos odontológicos se facturan desde MediFlow: abra la cita "
+"odontológica y use Crear factura."
+
+#. module: medcentrix_odontologia
+#: model:ir.model,name:medcentrix_odontologia.model_aerya_dental_visit
+msgid "Dental visit"
+msgstr "Visita odontológica"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_aerya_dental_plan__practitioner_id
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_aerya_dental_plan_item__practitioner_id
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_aerya_dental_visit__practitioner_id
+#: model:ir.model.fields.selection,name:medcentrix_odontologia.selection__mediflow_practitioner__role__dentist
+msgid "Dentist"
+msgstr "Dentista"
+
+#. module: medcentrix_odontologia
+#: model_terms:ir.ui.view,arch_db:medcentrix_odontologia.view_dental_plan_search_mediflow
+#: model_terms:ir.ui.view,arch_db:medcentrix_odontologia.view_dental_visit_search_mediflow
+msgid "Dentist (MediFlow)"
+msgstr "Dentista (MediFlow)"
+
+#. module: medcentrix_odontologia
+#: model:ir.ui.menu,name:medcentrix_odontologia.menu_dental_section
+msgid "Dentistry"
+msgstr "Odontología"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields.selection,name:medcentrix_odontologia.selection__aerya_dental_visit__progress_state__done
+msgid "Done"
+msgstr "Realizada"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_aerya_dental_visit__draft_charge_count
+msgid "Draft Charge Count"
+msgstr "Cantidad de cargos en borrador"
+
+#. module: medcentrix_odontologia
+#: model:ir.ui.menu,name:medcentrix_odontologia.menu_dental_findings
+msgid "Findings"
+msgstr "Hallazgos"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,help:medcentrix_odontologia.field_mediflow_practitioner__is_dental
+msgid "Has the Dentist role or a Dentistry specialty."
+msgstr "Tiene el rol Dentista o una especialidad de Odontología."
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields.selection,name:medcentrix_odontologia.selection__aerya_dental_visit__progress_state__in_progress
+msgid "In Progress"
+msgstr "En curso"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_aerya_dental_visit__invoice_count
+msgid "Invoice Count"
+msgstr "Cantidad de facturas"
+
+#. module: medcentrix_odontologia
+#. odoo-python
+#: code:addons/medcentrix_odontologia/models/dental_visit.py:0
+#: model_terms:ir.ui.view,arch_db:medcentrix_odontologia.view_dental_visit_form_billing
+msgid "Invoices"
+msgstr "Facturas"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,help:medcentrix_odontologia.field_aerya_dental_plan_item__charge_item_id
+msgid "MediFlow charge created when the treatment was done."
+msgstr "Cargo de MediFlow creado cuando se realizó el tratamiento."
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,help:medcentrix_odontologia.field_aerya_dental_visit__mediflow_patient_id
+msgid ""
+"MediFlow patient. The contact used by the dental chart is taken from it."
+msgstr ""
+"Paciente de MediFlow. De él se toma el contacto que usa el odontograma."
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,help:medcentrix_odontologia.field_aerya_dental_plan__mediflow_patient_id
+#: model:ir.model.fields,help:medcentrix_odontologia.field_aerya_dental_plan_item__mediflow_patient_id
+msgid "MediFlow patient. The contact used by the plan is taken from it."
+msgstr "Paciente de MediFlow. De él se toma el contacto que usa el plan."
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,help:medcentrix_odontologia.field_aerya_dental_plan__practitioner_id
+#: model:ir.model.fields,help:medcentrix_odontologia.field_aerya_dental_plan_item__practitioner_id
+#: model:ir.model.fields,help:medcentrix_odontologia.field_aerya_dental_visit__practitioner_id
+msgid "MediFlow practitioner. A login user is not required."
+msgstr "Profesional de MediFlow. No se requiere usuario de acceso."
+
+#. module: medcentrix_odontologia
+#: model_terms:ir.ui.view,arch_db:medcentrix_odontologia.view_mediflow_appointment_form_dental
+msgid "Open Dental Appointment"
+msgstr "Abrir cita odontológica"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_aerya_dental_plan__mediflow_patient_id
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_aerya_dental_plan_item__mediflow_patient_id
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_aerya_dental_visit__mediflow_patient_id
+msgid "Patient"
+msgstr "Paciente"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields.selection,name:medcentrix_odontologia.selection__aerya_dental_visit__progress_state__missed
+msgid "Patient Missed"
+msgstr "El paciente faltó"
+
+#. module: medcentrix_odontologia
+#: model:ir.ui.menu,name:medcentrix_odontologia.menu_dental_pending
+msgid "Pending Treatments"
+msgstr "Tratamientos pendientes"
+
+#. module: medcentrix_odontologia
+#: model_terms:ir.ui.view,arch_db:medcentrix_odontologia.view_dental_item_form_mediflow
+msgid "Plan Treatment"
+msgstr "Tratamiento del plan"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields.selection,name:medcentrix_odontologia.selection__aerya_dental_visit__progress_state__planned
+msgid "Planned"
+msgstr "Planificada"
+
+#. module: medcentrix_odontologia
+#: model:ir.model,name:medcentrix_odontologia.model_mediflow_practitioner
+msgid "Practitioner"
+msgstr "Profesional"
+
+#. module: medcentrix_odontologia
+#: model:ir.model,name:medcentrix_odontologia.model_mediflow_prescription
+msgid "Prescription (MedicationRequest)"
+msgstr "Receta (MedicationRequest)"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_aerya_dental_visit__prescription_count
+msgid "Prescription Count"
+msgstr "Cantidad de recetas"
+
+#. module: medcentrix_odontologia
+#. odoo-python
+#: code:addons/medcentrix_odontologia/models/dental_visit.py:0
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_aerya_dental_visit__prescription_ids
+#: model:ir.ui.menu,name:medcentrix_odontologia.menu_dental_prescriptions
+#: model_terms:ir.ui.view,arch_db:medcentrix_odontologia.view_dental_visit_form_appointment
+msgid "Prescriptions"
+msgstr "Recetas"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_aerya_dental_procedure__product_id
+msgid "Price list product"
+msgstr "Producto de la lista de precios"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_aerya_dental_visit__progress_state
+msgid "Progress"
+msgstr "Progreso"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_mediflow_practitioner__role
+msgid "Role"
+msgstr "Rol"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,help:medcentrix_odontologia.field_aerya_dental_procedure__charge_master_id
+msgid ""
+"Service of the MediFlow catalog used to bill this treatment. It is created "
+"automatically the first time the treatment is billed."
+msgstr ""
+"Servicio del catálogo de MediFlow con el que se factura este tratamiento. Se "
+"crea automáticamente la primera vez que se factura."
+
+#. module: medcentrix_odontologia
+#: model_terms:ir.ui.view,arch_db:medcentrix_odontologia.view_mediflow_appointment_form_dental
+msgid "Start Dental Appointment"
+msgstr "Iniciar cita odontológica"
+
+#. module: medcentrix_odontologia
+#. odoo-python
+#: code:addons/medcentrix_odontologia/models/dental_visit.py:0
+msgid "The end date must be after the start date."
+msgstr "La fecha de fin debe ser posterior a la fecha de inicio."
+
+#. module: medcentrix_odontologia
+#. odoo-python
+#: code:addons/medcentrix_odontologia/models/bridge.py:0
+msgid "The patient %s has no contact. Open the patient and save it first."
+msgstr "El paciente %s no tiene contacto. Abra el paciente y guárdelo primero."
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,help:medcentrix_odontologia.field_mediflow_appointment__is_dental
+msgid "The practitioner is a dental practitioner."
+msgstr "El profesional es un profesional odontológico."
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,help:medcentrix_odontologia.field_aerya_dental_procedure__product_id
+msgid ""
+"The product of the practice's own price list: its price and taxes are used "
+"on the plan and on the invoice."
+msgstr ""
+"El producto de la lista de precios propia de la clínica: su precio e "
+"impuestos se usan en el plan y en la factura."
+
+#. module: medcentrix_odontologia
+#. odoo-python
+#: code:addons/medcentrix_odontologia/models/dental_visit.py:0
+msgid "There are no pending charges to invoice."
+msgstr "No hay cargos pendientes por facturar."
+
+#. module: medcentrix_odontologia
+#. odoo-python
+#: code:addons/medcentrix_odontologia/models/dental_visit.py:0
+msgid "This appointment has no MediFlow patient to invoice."
+msgstr "Esta cita no tiene un paciente de MediFlow a quien facturar."
+
+#. module: medcentrix_odontologia
+#: model:ir.ui.menu,name:medcentrix_odontologia.menu_dental_plans
+msgid "Treatment Plans"
+msgstr "Planes de tratamiento"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_aerya_dental_visit__facility_id
+msgid "Medical Establishment"
+msgstr "Establecimiento médico"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_mediflow_patient__dental_patient
+msgid "Dental patient"
+msgstr "Paciente dental"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_mediflow_patient__dental_birthdate
+msgid "Date of birth (dental)"
+msgstr "Fecha de nacimiento (dental)"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_mediflow_patient__dental_dentist_id
+msgid "Usual dentist"
+msgstr "Dentista habitual"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,help:medcentrix_odontologia.field_mediflow_patient__dental_dentist_id
+msgid "Default dentist of new plans and visits of this patient."
+msgstr "Dentista predeterminado de los nuevos planes y visitas de este paciente."
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_mediflow_patient__dental_alerts
+msgid "Medical alerts"
+msgstr "Alertas médicas"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,help:medcentrix_odontologia.field_mediflow_patient__dental_alerts
+msgid ""
+"Allergies, anticoagulants, implants and anything the team must see before "
+"treating the patient."
+msgstr ""
+"Alergias, anticoagulantes, implantes y todo lo que el equipo debe ver antes de tratar al paciente."
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_mediflow_patient__dental_payer
+msgid "Invoice to (dental)"
+msgstr "Facturar a (dental)"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_mediflow_patient__dental_insurer_id
+msgid "Private insurer"
+msgstr "Seguro privado"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,help:medcentrix_odontologia.field_mediflow_patient__dental_insurer_id
+msgid "Receives the invoice, or its share, for this patient."
+msgstr "Recibe la factura, o su parte, de este paciente."
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_mediflow_patient__dental_insurer_share
+msgid "Insurer share (%)"
+msgstr "Parte del seguro (%)"
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,help:medcentrix_odontologia.field_mediflow_patient__dental_insurer_share
+msgid "Used when the invoice is split between the insurer and the patient."
+msgstr "Se usa cuando la factura se divide entre el seguro y el paciente."
+
+#. module: medcentrix_odontologia
+#: model:ir.model.fields,field_description:medcentrix_odontologia.field_mediflow_patient__dental_insurance_number
+msgid "Insurance number"
+msgstr "Número de asegurado"
+
+#. module: medcentrix_odontologia
+#: model_terms:ir.ui.view,arch_db:medcentrix_odontologia.view_mediflow_patient_form_dental
+msgid "Dental"
+msgstr "Dental"
+
+#. module: medcentrix_odontologia
+#: model_terms:ir.ui.view,arch_db:medcentrix_odontologia.view_mediflow_patient_form_dental
+msgid "Patient"
+msgstr "Paciente"
+
+#. module: medcentrix_odontologia
+#: model_terms:ir.ui.view,arch_db:medcentrix_odontologia.view_mediflow_patient_form_dental
+msgid "Invoicing and insurance"
+msgstr "Facturación y seguro"
+
+#. module: medcentrix_odontologia
+#: model_terms:ir.ui.view,arch_db:medcentrix_odontologia.view_mediflow_patient_form_dental
+msgid "Tooth chart"
+msgstr "Odontograma"
+
+#. module: medcentrix_odontologia
+#. odoo-python
+#: code:addons/medcentrix_odontologia/models/mediflow_patient.py:0
+msgid "The dental chart is for the dental practice team."
+msgstr "El odontograma es para el equipo de la clínica dental."
+
+#. module: medcentrix_odontologia
+#. odoo-python
+#: code:addons/medcentrix_odontologia/models/mediflow_patient.py:0
+msgid "The patient has no linked contact; the chart cannot be used."
+msgstr "El paciente no tiene un contacto vinculado; no se puede usar el odontograma."

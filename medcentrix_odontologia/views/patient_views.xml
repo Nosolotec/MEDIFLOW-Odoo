@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pestaña "Dental" en la ficha del paciente MediFlow, junto a Consentimiento.
+         Reúne lo que Aerya mostraba en Contactos: datos dentales, facturación/seguro y odontograma. -->
+    <record id="view_mediflow_patient_form_dental" model="ir.ui.view">
+        <field name="name">mediflow.patient.form.dental</field>
+        <field name="model">mediflow.patient</field>
+        <field name="inherit_id" ref="mediflow.view_mediflow_patient_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='consent']" position="after">
+                <page string="Dental" name="dental"
+                      invisible="not partner_id"
+                      groups="aerya_dental_practice.group_dental_assistant,aerya_dental_practice.group_dental_dentist,aerya_dental_practice.group_dental_manager">
+                    <group>
+                        <group string="Patient">
+                            <!-- "Paciente dental" de Aerya: no valida nada en el flujo, solo se oculta -->
+                            <field name="dental_patient" invisible="1"/>
+                            <field name="dental_birthdate"/>
+                            <field name="dental_dentist_id"/>
+                            <field name="dental_alerts"/>
+                        </group>
+                        <group string="Invoicing and insurance"
+                               groups="aerya_dental_practice.group_dental_dentist,aerya_dental_practice.group_dental_manager">
+                            <field name="dental_payer"/>
+                            <field name="dental_insurer_id"/>
+                            <field name="dental_insurer_share"/>
+                            <field name="dental_insurance_number"/>
+                        </group>
+                    </group>
+                    <separator string="Tooth chart"/>
+                    <field name="dental_chart" widget="dental_chart" nolabel="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

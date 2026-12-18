@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Cita médica: se escoge el establecimiento médico -->
+    <record id="view_mediflow_encounter_form_facility" model="ir.ui.view">
+        <field name="name">mediflow.encounter.form.facility</field>
+        <field name="model">mediflow.encounter</field>
+        <field name="inherit_id" ref="mediflow.view_mediflow_encounter_form"/>
+        <field name="arch" type="xml">
+            <field name="practitioner_id" position="after">
+                <field name="facility_id" options="{'no_create': True}"
+                       readonly="state not in ('planned', 'in_progress')"/>
+            </field>
+        </field>
+    </record>
+</odoo>

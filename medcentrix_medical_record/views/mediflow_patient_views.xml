@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Pestaña «Datos adicionales», al inicio, antes de Alergias -->
+    <record id="view_mediflow_patient_form_medical_record" model="ir.ui.view">
+        <field name="name">mediflow.patient.form.medical.record</field>
+        <field name="model">mediflow.patient</field>
+        <field name="inherit_id" ref="mediflow.view_mediflow_patient_form"/>
+        <field name="arch" type="xml">
+            <!-- Estado civil, compartido con el contacto -->
+            <xpath expr="//field[@name='gender']" position="after">
+                <field name="civil_status_id" options="{'no_create': True}"/>
+            </xpath>
+            <!-- Secciones Nacimiento y Residencia, debajo de los datos
+                 principales. Fecha de nacimiento y edad pasan a Nacimiento. -->
+            <xpath expr="//sheet/notebook" position="before">
+                <group name="birth_residence">
+                    <group string="Birth" name="birth">
+                        <field name="nationality_id" options="{'no_create': True}"/>
+                        <field name="birth_place"/>
+                        <field name="birth_state_id" options="{'no_create': True}"/>
+                        <field name="birth_city_id" options="{'no_create': True}"/>
+                        <field name="birth_parish_id" options="{'no_create': True}"/>
+                    </group>
+                    <group string="Residence" name="residence">
+                        <field name="residence_street"/>
+                        <field name="residence_street2"/>
+                        <field name="residence_state_id" options="{'no_create': True}"/>
+                        <field name="residence_city_id" options="{'no_create': True}"/>
+                        <field name="residence_parish_id" options="{'no_create': True}"/>
+                        <field name="neighborhood"/>
+                        <field name="residence_reference"/>
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//page[@name='allergies']" position="before">
+                <page string="Additional Data" name="additional_data"
+                      groups="mediflow.group_mediflow_nurse">
+                    <group>
+                        <group name="additional_data_left">
+                            <field name="ethnic_identification"/>
+                            <field name="ethnic_nationality"/>
+                            <field name="ethnic_people"/>
+                            <field name="education_level"/>
+                            <field name="education_level_status"/>
+                            <field name="workplace_type"/>
+                        </group>
+                        <group name="additional_data_right">
+                            <field name="occupation"/>
+                            <field name="primary_health_insurance"/>
+                            <field name="secondary_health_insurance"/>
+                            <field name="government_bonus_type"/>
+                            <field name="has_disability"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+            <!-- Fecha de nacimiento y edad se mueven al final de Nacimiento -->
+            <xpath expr="//group[@name='birth']" position="inside">
+                <xpath expr="//field[@name='birthdate']" position="move"/>
+                <xpath expr="//field[@name='age']" position="move"/>
+            </xpath>
+            <!-- Pestaña «Antecedentes», después de Alergias -->
+            <xpath expr="//page[@name='allergies']" position="after">
+                <page string="Medical History" name="medical_history"
+                      groups="mediflow.group_mediflow_nurse">
+                    <group string="Personal History" name="personal_history">
+                        <field name="personal_history" nolabel="1" colspan="2"
+                               placeholder="Write the patient's personal medical history..."/>
+                    </group>
+                    <group string="Family History" name="family_history">
+                        <!-- Selección múltiple; si la enfermedad no está en el
+                             catálogo se puede crear desde aquí (sin opción «Otro»). -->
+                        <field name="family_disease_ids" nolabel="1" colspan="2"
+                               widget="many2many_tags"
+                               options="{'no_create_edit': True}"
+                               placeholder="Select or type a disease..."/>
+                    </group>
+                </page>
+            </xpath>
+            <!-- Columnas de Parentesco y Dirección en Contactos de emergencia -->
+            <xpath expr="//field[@name='emergency_contact_ids']/list/field[@name='name']"
+                   position="after">
+                <field name="emergency_relationship"/>
+            </xpath>
+            <xpath expr="//field[@name='emergency_contact_ids']/list/field[@name='function']"
+                   position="after">
+                <field name="street" string="Address"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

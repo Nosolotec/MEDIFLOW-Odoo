@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_family_disease_user,family.disease.user,model_mediflow_family_disease,base.group_user,1,0,0,0
+access_family_disease_nurse,family.disease.nurse,model_mediflow_family_disease,mediflow.group_mediflow_nurse,1,0,1,0
+access_family_disease_admin,family.disease.admin,model_mediflow_family_disease,mediflow.group_mediflow_admin,1,1,1,1
+access_exam_item_user,exam.item.user,model_mediflow_exam_item,base.group_user,1,0,0,0
+access_exam_item_admin,exam.item.admin,model_mediflow_exam_item,mediflow.group_mediflow_admin,1,1,1,1
+access_exam_finding_nurse,exam.finding.nurse,model_mediflow_exam_finding,mediflow.group_mediflow_nurse,1,1,1,0
+access_exam_finding_compliance,exam.finding.compliance,model_mediflow_exam_finding,mediflow.group_mediflow_compliance,1,0,0,0
+access_exam_finding_admin,exam.finding.admin,model_mediflow_exam_finding,mediflow.group_mediflow_admin,1,1,1,1

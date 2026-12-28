@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- El tipo de diagnóstico también se ve al abrir el diagnóstico -->
+    <record id="view_mediflow_problem_form_medical_record" model="ir.ui.view">
+        <field name="name">mediflow.problem.form.medical.record</field>
+        <field name="model">mediflow.problem</field>
+        <field name="inherit_id" ref="mediflow.view_mediflow_problem_form"/>
+        <field name="arch" type="xml">
+            <field name="severity" position="after">
+                <field name="diagnosis_type"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

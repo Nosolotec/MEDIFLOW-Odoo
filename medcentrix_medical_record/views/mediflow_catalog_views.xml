@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Catálogo de enfermedades para antecedentes familiares -->
+    <record id="view_mediflow_family_disease_list" model="ir.ui.view">
+        <field name="name">mediflow.family.disease.list</field>
+        <field name="model">mediflow.family.disease</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_mediflow_family_disease" model="ir.actions.act_window">
+        <field name="name">Family History Diseases</field>
+        <field name="res_model">mediflow.family.disease</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <!-- Catálogo de órganos, sistemas y regiones de la cita médica -->
+    <record id="view_mediflow_exam_item_list" model="ir.ui.view">
+        <field name="name">mediflow.exam.item.list</field>
+        <field name="model">mediflow.exam.item</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="section"/>
+                <field name="name"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mediflow_exam_item_search" model="ir.ui.view">
+        <field name="name">mediflow.exam.item.search</field>
+        <field name="model">mediflow.exam.item</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="section_ros" string="Review of Systems"
+                        domain="[('section', '=', 'ros')]"/>
+                <filter name="section_physical" string="Regional Physical Exam"
+                        domain="[('section', '=', 'physical')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_section" string="Section"
+                            context="{'group_by': 'section'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mediflow_exam_item" model="ir.actions.act_window">
+        <field name="name">Exam Items</field>
+        <field name="res_model">mediflow.exam.item</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False, 'search_default_group_section': 1}</field>
+    </record>
+
+    <menuitem id="menu_mediflow_family_disease"
+              parent="mediflow.menu_mediflow_config"
+              action="action_mediflow_family_disease"
+              sequence="20"
+              groups="mediflow.group_mediflow_admin"/>
+    <menuitem id="menu_mediflow_exam_item"
+              parent="mediflow.menu_mediflow_config"
+              action="action_mediflow_exam_item"
+              sequence="21"
+              groups="mediflow.group_mediflow_admin"/>
+
+</odoo>

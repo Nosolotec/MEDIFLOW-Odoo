@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mediflow_encounter_form_medical_record" model="ir.ui.view">
+        <field name="name">mediflow.encounter.form.medical.record</field>
+        <field name="model">mediflow.encounter</field>
+        <field name="inherit_id" ref="mediflow.view_mediflow_encounter_form"/>
+        <field name="arch" type="xml">
+            <!-- Revisión de órganos y sistemas como primera pestaña -->
+            <xpath expr="//page[@name='vitals']" position="before">
+                <page string="Review of Systems" name="review_of_systems"
+                      groups="mediflow.group_mediflow_nurse,mediflow.group_mediflow_compliance">
+                    <div class="alert alert-info mb-2" role="status">
+                        <div><strong>CP:</strong> With evidence of pathology. Check it and describe it.</div>
+                        <div><strong>SP:</strong> Without evidence of pathology. Check it and do not describe it.</div>
+                    </div>
+                    <button name="action_load_exam_items" type="object"
+                            string="Load Items" class="btn-secondary mb-2"
+                            icon="fa-list"
+                            invisible="state not in ('planned', 'in_progress')"
+                            help="Adds the catalog items this appointment does not have yet."/>
+                    <field name="ros_finding_ids" nolabel="1">
+                        <list editable="bottom" create="0" delete="0">
+                            <field name="sequence" string="No."/>
+                            <field name="item_id" readonly="1" force_save="1"/>
+                            <field name="result" widget="radio"
+                                   options="{'horizontal': true}"/>
+                            <field name="description"
+                                   readonly="result != 'with_pathology'"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+            <!-- Signos vitales: Frecuencia respiratoria después de Pulso.
+                 El campo ya existe en mediflow, solo no se mostraba. -->
+            <xpath expr="//field[@name='vital_ids']/list/field[@name='pulse']"
+                   position="after">
+                <field name="respiratory_rate" string="Respiratory Rate"/>
+            </xpath>
+            <!-- Examen físico regional, después de Signos vitales -->
+            <xpath expr="//page[@name='vitals']" position="after">
+                <page string="Regional Physical Exam" name="regional_physical_exam"
+                      groups="mediflow.group_mediflow_nurse,mediflow.group_mediflow_compliance">
+                    <div class="alert alert-info mb-2" role="status">
+                        <div><strong>CP:</strong> With evidence of pathology. Check it and describe it.</div>
+                        <div><strong>SP:</strong> Without evidence of pathology. Check it and do not describe it.</div>
+                    </div>
+                    <button name="action_load_exam_items" type="object"
+                            string="Load Items" class="btn-secondary mb-2"
+                            icon="fa-list"
+                            invisible="state not in ('planned', 'in_progress')"
+                            help="Adds the catalog items this appointment does not have yet."/>
+                    <field name="physical_finding_ids" nolabel="1">
+                        <list editable="bottom" create="0" delete="0">
+                            <field name="sequence" string="No."/>
+                            <field name="item_id" readonly="1" force_save="1"/>
+                            <field name="result" widget="radio"
+                                   options="{'horizontal': true}"/>
+                            <field name="description"
+                                   readonly="result != 'with_pathology'"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+            <!-- Diagnóstico y plan: tipo de diagnóstico como última columna -->
+            <xpath expr="//field[@name='problem_ids']/list" position="inside">
+                <field name="diagnosis_type" string="Diagnosis"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

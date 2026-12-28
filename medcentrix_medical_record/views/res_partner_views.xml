@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Contacto del paciente: grupo «Contactos de emergencia» en la pestaña
+         «Información personal». Solo aparece si sus fichas tienen contactos
+         de emergencia. En el propio contacto de emergencia se muestra de
+         quién es y el parentesco. -->
+    <record id="view_partner_form_medical_record" model="ir.ui.view">
+        <field name="name">res.partner.form.medical.record</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id"
+               ref="partner_contact_personal_information_page.personal_information"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='personal_information_page']" position="inside">
+                <group name="emergency_contact_of" string="Emergency Contact"
+                       groups="mediflow.group_mediflow_nurse"
+                       invisible="not mediflow_emergency_for_id">
+                    <field name="mediflow_emergency_for_id" readonly="1"/>
+                    <field name="emergency_relationship"/>
+                </group>
+                <group name="emergency_contacts" string="Emergency Contacts"
+                       groups="mediflow.group_mediflow_nurse"
+                       invisible="not mediflow_emergency_contact_ids">
+                    <field name="mediflow_emergency_contact_ids" nolabel="1"
+                           colspan="2" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="emergency_relationship"/>
+                            <field name="phone"/>
+                            <field name="street" string="Address"/>
+                        </list>
+                    </field>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

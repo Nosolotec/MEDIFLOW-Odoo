@@ -125,6 +125,27 @@ class MediflowPrescription(models.Model):
         for rx in self:
             rx.access_url = "/my/recetas/%s" % rx.id
 
+    # Sin farmacia, la receta termina al firmarla: el estado interno sigue
+    # siendo 'ordered' (no cambia el flujo ni los datos) pero se muestra como
+    # "Recetado".
+    state = fields.Selection(selection_add=[("ordered", "Recetado")])
+
+    @api.model
+    def _apply_prescribed_label(self):
+        """Pone "Recetado" en todos los idiomas instalados.
+
+        La traducción de mediflow ("Ordenado") no se sobrescribe al actualizar
+        este módulo, así que se fija aquí. Se llama desde menu_views.xml en
+        cada actualización.
+        """
+        selection = self.env.ref(
+            "mediflow.selection__mediflow_prescription__state__ordered",
+            raise_if_not_found=False)
+        if not selection:
+            return
+        for lang_code, _lang_name in self.env["res.lang"].get_installed():
+            selection.with_context(lang=lang_code).name = "Recetado"
+
     allergies = fields.Text(
         string="Antecedentes de alergias",
         compute="_compute_allergies", store=True, readonly=False,

@@ -6,4 +6,13 @@
     <record id="mediflow.menu_mediflow_scheduling_root" model="ir.ui.menu">
         <field name="sequence">5</field>
     </record>
+
+    <!-- Sin farmacia: se oculta el menú Farmacia (Dispensaciones). Se usa
+         'active' y no grupos para que no vuelva al actualizar mediflow. -->
+    <record id="mediflow.menu_mediflow_pharmacy_root" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- El estado 'ordered' se muestra como "Recetado" en todos los idiomas -->
+    <function model="mediflow.prescription" name="_apply_prescribed_label"/>
 </odoo>

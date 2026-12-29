@@ -15,6 +15,23 @@
 
             <xpath expr="//button[@icon='fa-pills']" position="attributes">
                 <attribute name="icon">fa-shopping-basket</attribute>
+                <!-- Sin farmacia: no se muestran las dispensaciones -->
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <!-- Sin farmacia: firmar la receta la deja confirmada; no hay
+                 dispensación ni entrega de medicación -->
+            <xpath expr="//button[@name='action_order']" position="attributes">
+                <attribute name="string">Confirmar</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_new_dispense']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_hand_over']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="attributes">
+                <attribute name="statusbar_visible">draft,ordered</attribute>
             </xpath>
 
             <xpath expr="//button[@name='action_cancel']" position="after">

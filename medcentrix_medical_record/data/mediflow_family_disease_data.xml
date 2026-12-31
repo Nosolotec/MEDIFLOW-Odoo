@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Catálogo inicial del requerimiento; editable desde Configuración -->
+    <data noupdate="1">
+        <record id="family_disease_heart_disease" model="mediflow.family.disease">
+            <field name="name">Heart Disease</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="family_disease_diabetes" model="mediflow.family.disease">
+            <field name="name">Diabetes</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="family_disease_cerebrovascular_disease" model="mediflow.family.disease">
+            <field name="name">Cerebrovascular Disease</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="family_disease_hypertension" model="mediflow.family.disease">
+            <field name="name">Hypertension</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="family_disease_cancer" model="mediflow.family.disease">
+            <field name="name">Cancer</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="family_disease_tuberculosis" model="mediflow.family.disease">
+            <field name="name">Tuberculosis</field>
+            <field name="sequence">60</field>
+        </record>
+        <record id="family_disease_mental_illness" model="mediflow.family.disease">
+            <field name="name">Mental Illness</field>
+            <field name="sequence">70</field>
+        </record>
+        <record id="family_disease_infectious_disease" model="mediflow.family.disease">
+            <field name="name">Infectious Disease</field>
+            <field name="sequence">80</field>
+        </record>
+        <record id="family_disease_malformation" model="mediflow.family.disease">
+            <field name="name">Malformation</field>
+            <field name="sequence">90</field>
+        </record>
+    </data>
+</odoo>

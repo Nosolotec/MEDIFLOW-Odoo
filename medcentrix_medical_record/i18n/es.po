@@ -1,0 +1,639 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* medcentrix_medical_record
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 21:55+0000\n"
+"PO-Revision-Date: 2026-12-29 21:55+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: medcentrix_medical_record
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_encounter_form_medical_record
+msgid ""
+"<strong>CP:</strong> With evidence of pathology. Check it and describe it."
+msgstr "<strong>CP:</strong> Con evidencia de patología. Marcar y describir."
+
+#. module: medcentrix_medical_record
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_encounter_form_medical_record
+msgid ""
+"<strong>SP:</strong> Without evidence of pathology. Check it and do not "
+"describe it."
+msgstr "<strong>SP:</strong> Sin evidencia de patología. Marcar y no describir."
+
+#. module: medcentrix_medical_record
+#: model:mediflow.exam.item,name:medcentrix_medical_record.exam_item_physical_abdomen
+msgid "Abdomen"
+msgstr "Abdomen"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_item__active
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_family_disease__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: medcentrix_medical_record
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_patient_form_medical_record
+msgid "Additional Data"
+msgstr "Datos adicionales"
+
+#. module: medcentrix_medical_record
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_patient_form_medical_record
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_partner_form_medical_record
+msgid "Address"
+msgstr "Dirección"
+
+#. module: medcentrix_medical_record
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_encounter_form_medical_record
+msgid "Adds the catalog items this appointment does not have yet."
+msgstr "Agrega los ítems del catálogo que esta cita todavía no tiene."
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields.selection,name:medcentrix_medical_record.selection__mediflow_patient__ethnic_identification__afro_ecuadorian
+msgid "Afro-Ecuadorian/Afro-descendant"
+msgstr "Afroecuatoriano/Afrodescendiente"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields.selection,name:medcentrix_medical_record.selection__mediflow_patient__education_level__bachelor
+msgid "Bachelor"
+msgstr "Licenciatura"
+
+#. module: medcentrix_medical_record
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_patient_form_medical_record
+msgid "Birth"
+msgstr "Nacimiento"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__birth_city_id
+msgid "Birth Canton"
+msgstr "Cantón de nacimiento"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__birth_parish_id
+msgid "Birth Parish"
+msgstr "Parroquia de nacimiento"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__birth_state_id
+msgid "Birth Province"
+msgstr "Provincia de nacimiento"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields.selection,name:medcentrix_medical_record.selection__mediflow_patient__ethnic_identification__black
+msgid "Black"
+msgstr "Negro/a"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields.selection,name:medcentrix_medical_record.selection__mediflow_exam_finding__result__with_pathology
+msgid "CP"
+msgstr "CP"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,help:medcentrix_medical_record.field_mediflow_exam_finding__result
+msgid ""
+"CP: with evidence of pathology, describe it. SP: without evidence of "
+"pathology. Empty: not applicable."
+msgstr "CP: con evidencia de patología, se describe. SP: sin evidencia de patología. Vacío: no aplica."
+
+#. module: medcentrix_medical_record
+#: model:mediflow.family.disease,name:medcentrix_medical_record.family_disease_cancer
+msgid "Cancer"
+msgstr "Cáncer"
+
+#. module: medcentrix_medical_record
+#: model:mediflow.exam.item,name:medcentrix_medical_record.exam_item_ros_cardiovascular
+msgid "Cardiovascular"
+msgstr "Cardio vascular"
+
+#. module: medcentrix_medical_record
+#: model:mediflow.family.disease,name:medcentrix_medical_record.family_disease_cerebrovascular_disease
+msgid "Cerebrovascular Disease"
+msgstr "Enf. C. Vascular"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__civil_status_id
+msgid "Civil Status"
+msgstr "Estado civil"
+
+#. module: medcentrix_medical_record
+#: model:ir.model,name:medcentrix_medical_record.model_res_partner
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,help:medcentrix_medical_record.field_mediflow_patient__occupation
+msgid "Copied to the Job Position of the patient's contact."
+msgstr "Se copia al «Puesto de trabajo» del contacto del paciente."
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_finding__create_uid
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_item__create_uid
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_family_disease__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_finding__create_date
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_item__create_date
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_family_disease__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields.selection,name:medcentrix_medical_record.selection__mediflow_problem__diagnosis_type__definitive
+msgid "Definitive"
+msgstr "Definitivo"
+
+#. module: medcentrix_medical_record
+#: model:mediflow.exam.item,name:medcentrix_medical_record.exam_item_ros_dental
+msgid "Dental"
+msgstr "Dental"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_finding__description
+msgid "Description"
+msgstr "Descripción"
+
+#. module: medcentrix_medical_record
+#: model:mediflow.family.disease,name:medcentrix_medical_record.family_disease_diabetes
+msgid "Diabetes"
+msgstr "Diabetes"
+
+#. module: medcentrix_medical_record
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_encounter_form_medical_record
+msgid "Diagnosis"
+msgstr "Diagnóstico"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_problem__diagnosis_type
+msgid "Diagnosis Type"
+msgstr "Tipo de diagnóstico"
+
+#. module: medcentrix_medical_record
+#: model:mediflow.exam.item,name:medcentrix_medical_record.exam_item_ros_digestive
+msgid "Digestive"
+msgstr "Digestivo"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_finding__display_name
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_item__display_name
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_family_disease__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields.selection,name:medcentrix_medical_record.selection__mediflow_patient__education_level__doctor
+msgid "Doctor"
+msgstr "Doctorado"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.constraint,message:medcentrix_medical_record.constraint_mediflow_exam_finding_encounter_item_unique
+msgid "Each item can be evaluated only once per medical appointment."
+msgstr "Cada ítem se evalúa una sola vez por cita médica."
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__education_level
+msgid "Education Level"
+msgstr "Nivel de educación"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__education_level_status
+msgid "Education Level Status"
+msgstr "Estado del nivel de educación"
+
+#. module: medcentrix_medical_record
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_partner_form_medical_record
+msgid "Emergency Contact"
+msgstr "Contacto de emergencia"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_res_partner__mediflow_emergency_contact_ids
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_res_users__mediflow_emergency_contact_ids
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_partner_form_medical_record
+msgid "Emergency Contacts"
+msgstr "Contactos de emergencia"
+
+#. module: medcentrix_medical_record
+#: model:ir.model,name:medcentrix_medical_record.model_mediflow_encounter
+msgid "Encounter"
+msgstr "Cita médica"
+
+#. module: medcentrix_medical_record
+#: model:mediflow.exam.item,name:medcentrix_medical_record.exam_item_ros_endocrine
+msgid "Endocrine"
+msgstr "Endocrino"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__ethnic_nationality
+msgid "Ethnic Nationality"
+msgstr "Nacionalidad étnica"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__ethnic_identification
+msgid "Ethnic Self-Identification"
+msgstr "Autoidentificación étnica"
+
+#. module: medcentrix_medical_record
+#: model:ir.model,name:medcentrix_medical_record.model_mediflow_exam_finding
+msgid "Exam Finding"
+msgstr "Hallazgo del examen"
+
+#. module: medcentrix_medical_record
+#: model:ir.model,name:medcentrix_medical_record.model_mediflow_exam_item
+msgid "Exam Item"
+msgstr "Ítem de examen"
+
+#. module: medcentrix_medical_record
+#: model:ir.actions.act_window,name:medcentrix_medical_record.action_mediflow_exam_item
+#: model:ir.ui.menu,name:medcentrix_medical_record.menu_mediflow_exam_item
+msgid "Exam Items"
+msgstr "Órganos, sistemas y regiones"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__family_disease_ids
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_patient_form_medical_record
+msgid "Family History"
+msgstr "Antecedentes familiares"
+
+#. module: medcentrix_medical_record
+#: model:ir.model,name:medcentrix_medical_record.model_mediflow_family_disease
+msgid "Family History Disease"
+msgstr "Enfermedad de antecedentes familiares"
+
+#. module: medcentrix_medical_record
+#: model:ir.actions.act_window,name:medcentrix_medical_record.action_mediflow_family_disease
+#: model:ir.ui.menu,name:medcentrix_medical_record.menu_mediflow_family_disease
+msgid "Family History Diseases"
+msgstr "Enfermedades de antecedentes familiares"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__government_bonus_type
+msgid "Government Bonus Type"
+msgstr "Tipo de bono que recibe"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields.selection,name:medcentrix_medical_record.selection__mediflow_patient__education_level__graduate
+msgid "Graduate"
+msgstr "Egresado"
+
+#. module: medcentrix_medical_record
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_exam_item_search
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__has_disability
+msgid "Has Disability?"
+msgstr "¿Tiene discapacidad?"
+
+#. module: medcentrix_medical_record
+#: model:mediflow.exam.item,name:medcentrix_medical_record.exam_item_physical_head
+msgid "Head"
+msgstr "Cabeza"
+
+#. module: medcentrix_medical_record
+#: model:mediflow.family.disease,name:medcentrix_medical_record.family_disease_heart_disease
+msgid "Heart Disease"
+msgstr "Cardiopatía"
+
+#. module: medcentrix_medical_record
+#: model:mediflow.exam.item,name:medcentrix_medical_record.exam_item_ros_hemolymphatic
+msgid "Hemolymphatic"
+msgstr "Hemo linfático"
+
+#. module: medcentrix_medical_record
+#: model:mediflow.family.disease,name:medcentrix_medical_record.family_disease_hypertension
+msgid "Hypertension"
+msgstr "Hipertensión"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_finding__id
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_item__id
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_family_disease__id
+msgid "ID"
+msgstr "ID"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields.selection,name:medcentrix_medical_record.selection__mediflow_patient__ethnic_identification__indigenous
+msgid "Indigenous"
+msgstr "Indígena"
+
+#. module: medcentrix_medical_record
+#: model:mediflow.family.disease,name:medcentrix_medical_record.family_disease_infectious_disease
+msgid "Infectious Disease"
+msgstr "Enf. Infecciosa"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_finding__write_uid
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_item__write_uid
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_family_disease__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_finding__write_date
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_item__write_date
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_family_disease__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: medcentrix_medical_record
+#: model:mediflow.exam.item,name:medcentrix_medical_record.exam_item_physical_limbs
+msgid "Limbs"
+msgstr "Extremidades"
+
+#. module: medcentrix_medical_record
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_encounter_form_medical_record
+msgid "Load Items"
+msgstr "Cargar ítems"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__occupation
+msgid "Main Occupation/Profession"
+msgstr "Ocupación/profesión principal"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__residence_street
+msgid "Main Street"
+msgstr "Calle principal"
+
+#. module: medcentrix_medical_record
+#: model:mediflow.family.disease,name:medcentrix_medical_record.family_disease_malformation
+msgid "Malformation"
+msgstr "Malformación"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields.selection,name:medcentrix_medical_record.selection__mediflow_patient__education_level__master
+msgid "Master"
+msgstr "Maestría"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_finding__encounter_id
+msgid "Medical Appointment"
+msgstr "Cita médica"
+
+#. module: medcentrix_medical_record
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_patient_form_medical_record
+msgid "Medical History"
+msgstr "Antecedentes"
+
+#. module: medcentrix_medical_record
+#: model:mediflow.family.disease,name:medcentrix_medical_record.family_disease_mental_illness
+msgid "Mental Illness"
+msgstr "Enf. Mental"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields.selection,name:medcentrix_medical_record.selection__mediflow_patient__ethnic_identification__mestizo
+msgid "Mestizo"
+msgstr "Mestizo/a"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields.selection,name:medcentrix_medical_record.selection__mediflow_patient__ethnic_identification__montubio
+msgid "Montubio"
+msgstr "Montubio/a"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields.selection,name:medcentrix_medical_record.selection__mediflow_patient__ethnic_identification__mulatto
+msgid "Mulatto"
+msgstr "Mulato/a"
+
+#. module: medcentrix_medical_record
+#: model:mediflow.exam.item,name:medcentrix_medical_record.exam_item_ros_musculoskeletal
+msgid "Musculoskeletal"
+msgstr "Músculo esquelético"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_item__name
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_family_disease__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__nationality_id
+msgid "Nationality"
+msgstr "Nacionalidad"
+
+#. module: medcentrix_medical_record
+#: model:mediflow.exam.item,name:medcentrix_medical_record.exam_item_physical_neck
+msgid "Neck"
+msgstr "Cuello"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__neighborhood
+msgid "Neighborhood"
+msgstr "Barrio"
+
+#. module: medcentrix_medical_record
+#: model:mediflow.exam.item,name:medcentrix_medical_record.exam_item_ros_nervous
+msgid "Nervous"
+msgstr "Nervioso"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields.selection,name:medcentrix_medical_record.selection__mediflow_patient__has_disability__no
+msgid "No"
+msgstr "No"
+
+#. module: medcentrix_medical_record
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_encounter_form_medical_record
+msgid "No."
+msgstr "N°"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_finding__item_id
+msgid "Organs and Systems"
+msgstr "Órganos y sistemas"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields.selection,name:medcentrix_medical_record.selection__mediflow_patient__education_level__other
+#: model:ir.model.fields.selection,name:medcentrix_medical_record.selection__mediflow_patient__ethnic_identification__other
+msgid "Other"
+msgstr "Otro/a"
+
+#. module: medcentrix_medical_record
+#: model:ir.model,name:medcentrix_medical_record.model_mediflow_patient
+msgid "Patient"
+msgstr "Paciente"
+
+#. module: medcentrix_medical_record
+#: model:mediflow.exam.item,name:medcentrix_medical_record.exam_item_physical_pelvis
+msgid "Pelvis"
+msgstr "Pelvis"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__ethnic_people
+msgid "People"
+msgstr "Pueblo"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__personal_history
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_patient_form_medical_record
+msgid "Personal History"
+msgstr "Antecedentes personales"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__birth_place
+msgid "Place of Birth"
+msgstr "Lugar de nacimiento"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields.selection,name:medcentrix_medical_record.selection__mediflow_problem__diagnosis_type__presumptive
+msgid "Presumptive"
+msgstr "Presuntivo"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__primary_health_insurance
+msgid "Primary Health Insurance"
+msgstr "Seguro de salud principal"
+
+#. module: medcentrix_medical_record
+#: model:ir.model,name:medcentrix_medical_record.model_mediflow_problem
+msgid "Problem / Diagnosis"
+msgstr "Problema / Diagnóstico"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_encounter__physical_finding_ids
+#: model:ir.model.fields.selection,name:medcentrix_medical_record.selection__mediflow_exam_item__section__physical
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_encounter_form_medical_record
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_exam_item_search
+msgid "Regional Physical Exam"
+msgstr "Examen físico regional"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_res_partner__emergency_relationship
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_res_users__emergency_relationship
+msgid "Relationship"
+msgstr "Parentesco"
+
+#. module: medcentrix_medical_record
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_patient_form_medical_record
+msgid "Residence"
+msgstr "Residencia"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__residence_city_id
+msgid "Residence Canton"
+msgstr "Cantón de residencia"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__residence_parish_id
+msgid "Residence Parish"
+msgstr "Parroquia de residencia"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__residence_state_id
+msgid "Residence Province"
+msgstr "Provincia de residencia"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__residence_reference
+msgid "Residence Reference"
+msgstr "Referencia de residencia"
+
+#. module: medcentrix_medical_record
+#: model:mediflow.exam.item,name:medcentrix_medical_record.exam_item_ros_respiratory
+msgid "Respiratory"
+msgstr "Respiratorio"
+
+#. module: medcentrix_medical_record
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_encounter_form_medical_record
+msgid "Respiratory Rate"
+msgstr "Frecuencia respiratoria"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_finding__result
+msgid "Result"
+msgstr "Resultado"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_encounter__ros_finding_ids
+#: model:ir.model.fields.selection,name:medcentrix_medical_record.selection__mediflow_exam_item__section__ros
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_encounter_form_medical_record
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_exam_item_search
+msgid "Review of Systems"
+msgstr "Revisión de órganos y sistemas"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields.selection,name:medcentrix_medical_record.selection__mediflow_exam_finding__result__without_pathology
+msgid "SP"
+msgstr "SP"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__secondary_health_insurance
+msgid "Secondary Health Insurance"
+msgstr "Seguro de salud secundario"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__residence_street2
+msgid "Secondary Street"
+msgstr "Calle secundaria"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_finding__section
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_item__section
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_exam_item_search
+msgid "Section"
+msgstr "Sección"
+
+#. module: medcentrix_medical_record
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_patient_form_medical_record
+msgid "Select or type a disease..."
+msgstr "Seleccione o escriba una enfermedad..."
+
+#. module: medcentrix_medical_record
+#: model:mediflow.exam.item,name:medcentrix_medical_record.exam_item_ros_sense_organs
+msgid "Sense Organs"
+msgstr "Órganos de los sentidos"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_finding__sequence
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_exam_item__sequence
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_family_disease__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.constraint,message:medcentrix_medical_record.constraint_mediflow_family_disease_name_unique
+msgid "This disease already exists in the catalog."
+msgstr "Esta enfermedad ya existe en el catálogo."
+
+#. module: medcentrix_medical_record
+#: model:mediflow.exam.item,name:medcentrix_medical_record.exam_item_physical_thorax
+msgid "Thorax"
+msgstr "Tórax"
+
+#. module: medcentrix_medical_record
+#: model:mediflow.family.disease,name:medcentrix_medical_record.family_disease_tuberculosis
+msgid "Tuberculosis"
+msgstr "Tuberculosis"
+
+#. module: medcentrix_medical_record
+#: model:mediflow.exam.item,name:medcentrix_medical_record.exam_item_ros_urinary
+msgid "Urinary"
+msgstr "Urinario"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields.selection,name:medcentrix_medical_record.selection__mediflow_patient__ethnic_identification__white
+msgid "White"
+msgstr "Blanco/a"
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields,field_description:medcentrix_medical_record.field_mediflow_patient__workplace_type
+msgid "Workplace Type"
+msgstr "Tipo de empresa de trabajo"
+
+#. module: medcentrix_medical_record
+#: model_terms:ir.ui.view,arch_db:medcentrix_medical_record.view_mediflow_patient_form_medical_record
+msgid "Write the patient's personal medical history..."
+msgstr "Escriba los antecedentes personales del paciente..."
+
+#. module: medcentrix_medical_record
+#: model:ir.model.fields.selection,name:medcentrix_medical_record.selection__mediflow_patient__has_disability__yes
+msgid "Yes"
+msgstr "Sí"

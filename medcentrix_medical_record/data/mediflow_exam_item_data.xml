@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Órganos, sistemas y regiones del requerimiento, en su orden -->
+    <data noupdate="1">
+        <record id="exam_item_ros_sense_organs" model="mediflow.exam.item">
+            <field name="name">Sense Organs</field>
+            <field name="section">ros</field>
+            <field name="sequence">1</field>
+        </record>
+        <record id="exam_item_ros_respiratory" model="mediflow.exam.item">
+            <field name="name">Respiratory</field>
+            <field name="section">ros</field>
+            <field name="sequence">2</field>
+        </record>
+        <record id="exam_item_ros_cardiovascular" model="mediflow.exam.item">
+            <field name="name">Cardiovascular</field>
+            <field name="section">ros</field>
+            <field name="sequence">3</field>
+        </record>
+        <record id="exam_item_ros_digestive" model="mediflow.exam.item">
+            <field name="name">Digestive</field>
+            <field name="section">ros</field>
+            <field name="sequence">4</field>
+        </record>
+        <record id="exam_item_ros_dental" model="mediflow.exam.item">
+            <field name="name">Dental</field>
+            <field name="section">ros</field>
+            <field name="sequence">5</field>
+        </record>
+        <record id="exam_item_ros_urinary" model="mediflow.exam.item">
+            <field name="name">Urinary</field>
+            <field name="section">ros</field>
+            <field name="sequence">6</field>
+        </record>
+        <record id="exam_item_ros_musculoskeletal" model="mediflow.exam.item">
+            <field name="name">Musculoskeletal</field>
+            <field name="section">ros</field>
+            <field name="sequence">7</field>
+        </record>
+        <record id="exam_item_ros_endocrine" model="mediflow.exam.item">
+            <field name="name">Endocrine</field>
+            <field name="section">ros</field>
+            <field name="sequence">8</field>
+        </record>
+        <record id="exam_item_ros_hemolymphatic" model="mediflow.exam.item">
+            <field name="name">Hemolymphatic</field>
+            <field name="section">ros</field>
+            <field name="sequence">9</field>
+        </record>
+        <record id="exam_item_ros_nervous" model="mediflow.exam.item">
+            <field name="name">Nervous</field>
+            <field name="section">ros</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="exam_item_physical_head" model="mediflow.exam.item">
+            <field name="name">Head</field>
+            <field name="section">physical</field>
+            <field name="sequence">1</field>
+        </record>
+        <record id="exam_item_physical_neck" model="mediflow.exam.item">
+            <field name="name">Neck</field>
+            <field name="section">physical</field>
+            <field name="sequence">2</field>
+        </record>
+        <record id="exam_item_physical_thorax" model="mediflow.exam.item">
+            <field name="name">Thorax</field>
+            <field name="section">physical</field>
+            <field name="sequence">3</field>
+        </record>
+        <record id="exam_item_physical_abdomen" model="mediflow.exam.item">
+            <field name="name">Abdomen</field>
+            <field name="section">physical</field>
+            <field name="sequence">4</field>
+        </record>
+        <record id="exam_item_physical_pelvis" model="mediflow.exam.item">
+            <field name="name">Pelvis</field>
+            <field name="section">physical</field>
+            <field name="sequence">5</field>
+        </record>
+        <record id="exam_item_physical_limbs" model="mediflow.exam.item">
+            <field name="name">Limbs</field>
+            <field name="section">physical</field>
+            <field name="sequence">6</field>
+        </record>
+    </data>
+</odoo>
